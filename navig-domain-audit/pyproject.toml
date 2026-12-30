@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-domain-audit"
+version = "0.1.0"
+description = "NAVIG Domain Audit — passive external audit of any domain: RDAP/WHOIS concealment, DNSSEC/CAA, TLS metadata, SPF/DMARC/DKIM/MTA-STS, reputation and a reproducible 0-100 scam-risk score, stored as JSON + Markdown per domain."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "cli", "plugin", "security", "osint", "dns", "rdap", "whois", "tls", "dmarc", "scam", "audit"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# Pure stdlib collection (urllib, ssl, socket, struct). No dnspython, no whois
+# library, no TLS library: DNS runs over DoH, raw DNS over UDP for filter-resolver
+# probing, WHOIS over port 43, TLS over ssl.getpeercert().
+dependencies = ["navig-sdk>=2.11.0", "typer>=0.14.0", "rich>=13.7.0"]
+
+[project.scripts]
+navig-domain-audit = "navig_domain_audit.cli:main"
+
+# Discovered by navig.core.plugins.load_entry_point_plugins() at gateway boot:
+# register() adds the free "domain_audit" module and the agent tool.
+[project.entry-points."navig.plugins"]
+domain_audit = "navig_domain_audit.plugin"
+
+# Discovered by navig.cli.registration — the CLI seam: `navig domain-audit …`.
+[project.entry-points."navig.commands"]
+domain-audit = "navig_domain_audit.commands.audit:domain_audit_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_domain_audit*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.navig]
+# Runs standalone (`navig-domain-audit`) AND inside navig as `navig domain-audit`.
+mode = "standalone"

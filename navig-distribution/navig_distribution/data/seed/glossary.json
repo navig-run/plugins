@@ -1,0 +1,723 @@
+{
+  "$comment": "Schema's locked FR/RU world vocabulary — ONE list, read by i18nGlossary.spec.ts (web bundles), apps/api/src/services/i18n/glossary.test.ts (bot, Codex, mail, push, server notices) and scripts/i18n/seed.ts (the DB glossary the AI fill and the Outpost console obey). Style rules: glossary.md. `forbid` lists spellings that must never appear in that locale (regex source, matched case-sensitively); `keep` marks a term that stays in Latin letters.",
+  "terms": [
+    {
+      "en": "Schema",
+      "fr": "Schema",
+      "ru": "Schema",
+      "keep": true
+    },
+    {
+      "en": "Pulse",
+      "fr": "Pulse",
+      "ru": "Пульс",
+      "note": "RU declines as a currency: 1 Пульс · 2 Пульса · 5 Пульсов (ICU plural). FR keeps the currency name, masculine: « 40 Pulse », « le Pulse ».",
+      "forbid": {
+        "ru": [
+          "\\bPulse\\b"
+        ]
+      }
+    },
+    {
+      "en": "Soul",
+      "fr": "Âme",
+      "ru": "Душа",
+      "note": "FR feminine: « l’Âme », « de l’Âme ». RU: «Душа», «очки Души».",
+      "forbid": {
+        "fr": [
+          "\\bSoul\\b"
+        ],
+        "ru": [
+          "\\bSoul\\b"
+        ]
+      }
+    },
+    {
+      "en": "Project",
+      "fr": "Projet",
+      "ru": "Проект",
+      "note": "A real initiative citizens build together inside a Zone (and, through a Zone, in the Grid) — a radio station, a library, a festival, a piece of open software. A Project can come from a Blueprint (the reusable way to build it) or be created on its own. Its Missions are the work; a Proof records a verified contribution. « le Projet » (masc.), «Проект» (masc.). The planting layer stays NARRATIVE only: a Project still begins as something sown and moves Started → Growing → Established; “Established” means well rooted, never finished. Stored identifiers keep the old word (`seeds` table, `/api/zone/:slug/seeds`, `seeds.*` i18n keys) — an id is not a label.",
+      "forbid": {
+        "fr": [
+          "\\bSeeds?\\b"
+        ],
+        "ru": [
+          "\\bSeeds?\\b"
+        ]
+      }
+    },
+    {
+      "en": "Ensina",
+      "fr": "Ensina",
+      "ru": "Энсина",
+      "note": "RU declines: Энсины, Энсине, Энсиной.",
+      "forbid": {
+        "ru": [
+          "\\bEnsina\\b"
+        ]
+      }
+    },
+    {
+      "en": "Zone",
+      "fr": "Zone",
+      "ru": "Зона",
+      "note": "Capitalised when it names a Zone of Schema; lower case for a generic area."
+    },
+    {
+      "en": "Grid",
+      "fr": "Grille",
+      "ru": "Сетка",
+      "note": "« la Grille », «Сетка» — always capitalised: it is the world itself. The Atlas (« l’Atlas », «Атлас») is its MAP — a sentence about the world says Grid.",
+      "forbid": {
+        "fr": [
+          "\\bGrid\\b"
+        ],
+        "ru": [
+          "\\bGrid\\b"
+        ]
+      }
+    },
+    {
+      "en": "Cluster",
+      "fr": "Cluster",
+      "ru": "Кластер",
+      "note": "One country: every Zone standing in it, between a Zone and the Grid (the world) — Grid → Clusters → Zones. « le Cluster » (masc.), «Кластер» (masc.) — always capitalised when it names the level. A plain word for the same thing (« country », « pays », « страна ») is allowed only INSIDE an explanation of the term, never as the label itself. Owner decision 2026-10-17, superseding the 2026-10-12 “Cluster → Country in all citizen copy” call: the world keeps its own word, and the plain one explains it. In code a Cluster is still `grid` in places — entity `Cluster`, table `clusters` since migration 1791200000000 (a `grids` view bridges one deploy window), routes `/cluster/[slug]` and `/grid/[slug]`, search group `grids`. See the Cookbook names page. Never “Grid” for a Cluster: the Grid is the whole world.",
+      "forbid": {
+        "fr": [
+          "\\bGrappe\\b"
+        ],
+        "ru": []
+      }
+    },
+    {
+      "en": "Mission",
+      "fr": "Mission",
+      "ru": "Миссия"
+    },
+    {
+      "en": "Citizen",
+      "fr": "citoyen",
+      "ru": "гражданин",
+      "note": "A kind of person, so lower case in running text, like «гражданин» / « citoyen »."
+    },
+    {
+      "en": "Passport",
+      "fr": "Passeport",
+      "ru": "Паспорт"
+    },
+    {
+      "en": "Capsule",
+      "fr": "Capsule",
+      "ru": "Капсула"
+    },
+    {
+      "en": "Node",
+      "fr": "Nœud",
+      "ru": "Узел",
+      "note": "A citizen whose Agent is awake: a system state. A name, not a kind of person: keeps its capital."
+    },
+    {
+      "en": "Agent",
+      "fr": "Agent",
+      "ru": "Агент",
+      "note": "The AI, not a person. A name, not a kind of person: keeps its capital."
+    },
+    {
+      "en": "Wave",
+      "fr": "Vague",
+      "ru": "Волна"
+    },
+    {
+      "en": "Squad",
+      "fr": "Escouade",
+      "ru": "Отряд"
+    },
+    {
+      "en": "onboarding missions",
+      "fr": "missions d’intégration",
+      "ru": "вводные миссии",
+      "note": "The Tourist's missions before the Passport (owner, 2026-10-08: never \"first missions\"). RU singular: «вводная миссия»; FR singular: « mission d’intégration »."
+    },
+    {
+      "en": "Codex",
+      "fr": "Codex",
+      "ru": "Кодекс",
+      "note": "The laws of the Network, the blue book — binding rules and the rights of its Citizens. Not the wiki (the Oracle) nor the manual (the Cookbook)."
+    },
+    {
+      "en": "Architect",
+      "fr": "Architecte",
+      "ru": "Архитектор",
+      "note": "The world’s makers, a named order. A name, not a kind of person: keeps its capital."
+    },
+    {
+      "en": "Outpost",
+      "fr": "Avant-poste",
+      "ru": "Аванпост"
+    },
+    {
+      "en": "Dispatch",
+      "fr": "Dépêche",
+      "ru": "Депеша"
+    },
+    {
+      "en": "Proof",
+      "fr": "preuve",
+      "ru": "отчёт",
+      "note": "What a citizen submits to show a mission is done. RU: «отправить отчёт», «отчёт на проверке», «отчёт принят» — never «доказательство» (a courtroom word).",
+      "forbid": {
+        "ru": [
+          "[Дд]оказательств"
+        ]
+      }
+    },
+    {
+      "en": "Wire",
+      "fr": "Fil",
+      "ru": "Эфир",
+      "note": "The news wire. RU never «провод» (an electric cable).",
+      "forbid": {
+        "ru": [
+          "(^|[^а-яё])[Пп]ровод(а|у|ом|е|ов|ам|ами|ах)?(?![а-яё])"
+        ]
+      }
+    },
+    {
+      "en": "Framework",
+      "fr": "Charpente",
+      "ru": "Каркас",
+      "note": "The Grid-wide catalog of Works the Guilds adopt (a Work = fr «Ouvrage», ru «Работа»). (A citizen's own software «фреймворки» are another word.)"
+    },
+    {
+      "en": "Section",
+      "fr": "Section",
+      "ru": "Раздел",
+      "note": "A brick of the Framework (Law, Authority, Security, Community, Code, Movement, Build, Economy, Knowledge) — a label every mission, blueprint and Work carries. Never «ministère»/«министерство»: a Section decides nothing."
+    },
+    {
+      "en": "Camp",
+      "fr": "Camp",
+      "ru": "Лагерь"
+    },
+    {
+      "en": "Gate",
+      "fr": "Porte",
+      "ru": "Врата"
+    },
+    {
+      "en": "Charter",
+      "fr": "Charte",
+      "ru": "Хартия",
+      "note": "What is GRANTED: the Atlas Charter (a Hero’s founding number), a House’s Collective or Civic Charter. The principles signed at the forge are the Founding Protocol, never a Charter."
+    },
+    {
+      "en": "Founding Protocol",
+      "fr": "Protocole fondateur",
+      "ru": "Учредительный протокол",
+      "note": "Protocol 0 — the principles every citizen signs at the forge (signs, never seals). A protocol is what is AGREED."
+    },
+    {
+      "en": "House",
+      "fr": "Maison",
+      "ru": "Дом"
+    },
+    {
+      "en": "Guild",
+      "fr": "Guilde",
+      "ru": "Гильдия"
+    },
+    {
+      "en": "Founder",
+      "fr": "fondateur",
+      "ru": "основатель",
+      "note": "A kind of person, so lower case in running text, like «гражданин» / « citoyen ». The founding group is a name: the Founding Five, «Пятеро основателей» (RU capitalises the first word only), « les Cinq Fondateurs » (FR title rule, like « les Trois Mousquetaires »)."
+    },
+    {
+      "en": "Pioneer",
+      "fr": "pionnier",
+      "ru": "первопроходец",
+      "note": "A kind of person, so lower case in running text, like «гражданин» / « citoyen ». Only the Wave’s name keeps its capitals: «Первые Первопроходцы», « les Premiers Pionniers ». RU never «пионер» (the Soviet youth organisation).",
+      "forbid": {
+        "ru": [
+          "(^|[^а-яё])[Пп]ионер"
+        ]
+      }
+    },
+    {
+      "en": "Mayor",
+      "fr": "maire",
+      "ru": "мэр",
+      "note": "A role a person holds, so lower case in running text, like «гражданин» / « citoyen ». The office is the Chair: «Кресло мэра», « le Fauteuil du maire »; the first election is the Founding Vote."
+    },
+    {
+      "en": "Hero",
+      "fr": "Héros",
+      "ru": "Герой",
+      "note": "The pass (a product name). A name, not a kind of person: keeps its capital."
+    },
+    {
+      "en": "Tourist",
+      "fr": "touriste",
+      "ru": "турист",
+      "note": "A role a person holds, so lower case in running text, like «гражданин» / « citoyen »."
+    },
+    {
+      "en": "Steward",
+      "fr": "gardien",
+      "ru": "страж",
+      "note": "A role a person holds, so lower case in running text, like «гражданин» / « citoyen ». A House’s keeper."
+    },
+    {
+      "en": "Treasurer",
+      "fr": "trésorier",
+      "ru": "казначей",
+      "note": "A role a person holds, so lower case in running text, like «гражданин» / « citoyen ». A Zone seat role."
+    },
+    {
+      "en": "Mediator",
+      "fr": "médiateur",
+      "ru": "медиатор",
+      "note": "A role a person holds, so lower case in running text, like «гражданин» / « citoyen ». A Zone seat role."
+    },
+    {
+      "en": "Tracker",
+      "fr": "éclaireur",
+      "ru": "следопыт",
+      "note": "A role a person holds, so lower case in running text, like «гражданин» / « citoyen ». A Zone seat role."
+    },
+    {
+      "en": "Harvester",
+      "fr": "moissonneur",
+      "ru": "собиратель",
+      "note": "A role a person holds, so lower case in running text, like «гражданин» / « citoyen ». A Zone seat role."
+    },
+    {
+      "en": "Mentor",
+      "fr": "mentor",
+      "ru": "наставник",
+      "note": "A role a person holds, so lower case in running text, like «гражданин» / « citoyen »."
+    },
+    {
+      "en": "Anchor",
+      "fr": "ancre",
+      "ru": "якорь",
+      "note": "A role a person holds, so lower case in running text, like «гражданин» / « citoyen ». The citizen who brought someone in."
+    },
+    {
+      "en": "Herald",
+      "fr": "héraut",
+      "ru": "глашатай",
+      "note": "A role a person holds, so lower case in running text, like «гражданин» / « citoyen »."
+    },
+    {
+      "en": "Patron",
+      "fr": "mécène",
+      "ru": "меценат",
+      "note": "A role a person holds, so lower case in running text, like «гражданин» / « citoyen ». A person. The tier «Узел Патрона» is a name and keeps its capital."
+    },
+    {
+      "en": "Seal",
+      "fr": "Sceau",
+      "ru": "Печать"
+    },
+    {
+      "en": "Tower",
+      "fr": "Tour",
+      "ru": "Башня"
+    },
+    {
+      "en": "Vault",
+      "fr": "Coffre",
+      "ru": "Хранилище"
+    },
+    {
+      "en": "Mask",
+      "fr": "Masque",
+      "ru": "Маска"
+    },
+    {
+      "en": "Reserve",
+      "fr": "Réserve",
+      "ru": "Резерв"
+    },
+    {
+      "en": "Title",
+      "fr": "Titre",
+      "ru": "Титул"
+    },
+    {
+      "en": "Land Run",
+      "fr": "Ruée",
+      "ru": "Гонка за землю",
+      "note": "The Wave's race to ignite cities. « la Ruée ».",
+      "forbid": {
+        "fr": [
+          "Land Run"
+        ],
+        "ru": [
+          "Land Run"
+        ]
+      }
+    },
+    {
+      "en": "Ignition Broadcast",
+      "fr": "Diffusion de l’Allumage",
+      "ru": "Трансляция Зажигания",
+      "note": "Ignition alone: « l’Allumage », «Зажигание» — its citizen name is First Light (« Première Lumière », «Первый свет»).",
+      "forbid": {
+        "fr": [
+          "Ignition",
+          "\\bBroadcast\\b"
+        ],
+        "ru": [
+          "Ignition",
+          "\\bBroadcast\\b"
+        ]
+      }
+    },
+    {
+      "en": "Atlas",
+      "fr": "Atlas",
+      "ru": "Атлас",
+      "note": "The INSTRUMENT that shows the Grid and acts on it (its central view: the Atlas Map). It represents the Grid; it is never the world. Citizens enter the Grid, never the Atlas."
+    },
+    {
+      "en": "Atlas Pass",
+      "fr": "Pass Atlas",
+      "ru": "Пропуск Атласа",
+      "note": "The Hero's Atlas mode: act on the map yourself and travel to the Zones yours has reached. Never a House membership."
+    },
+    {
+      "en": "Schema Atlas",
+      "fr": "Schema Atlas",
+      "ru": "Schema Atlas",
+      "keep": true,
+      "note": "The desktop application. Official product name, never translated."
+    },
+    {
+      "en": "Buffer Zone",
+      "fr": "Zone tampon",
+      "ru": "Буферная зона",
+      "note": "A real Zone of the world, outside the matrix: the loading zone where Tourists wait before the jump. Not a geographic area, not a city."
+    },
+    {
+      "en": "Home",
+      "fr": "Accueil",
+      "ru": "Главная",
+      "note": "A citizen's own landing screen. Never \"Dashboard\"."
+    },
+    {
+      "en": "Living Zone",
+      "fr": "Zone vivante",
+      "ru": "Живая Зона",
+      "note": "A Zone's highest age (code: `sovereign`); renamed from the 2026-10-12 name “Living City”, which lives on only as a search alias — \"a city that has learned to keep its own light alive\". Still under the Grid's laws; its light must be tended and it still goes dark at the Blackout. Formerly labelled Everlight (kept as a Distinction idea). « une ville vivante », «Живой город»."
+    },
+    {
+      "en": "First Light",
+      "fr": "Première Lumière",
+      "ru": "Первый свет",
+      "note": "The citizen name of Ignition: at the fifth qualifying Passport the Founding Five ignite the signal. Never the first election."
+    },
+    {
+      "en": "Ignition",
+      "fr": "Allumage",
+      "ru": "Зажигание",
+      "note": "The mechanic behind First Light (civic_event `ignition`). Awakening is the story word. Independent of the Founding Vote."
+    },
+    {
+      "en": "Founding Five",
+      "fr": "Cinq Fondateurs",
+      "ru": "Пятеро основателей",
+      "note": "The five whose forged Passports ignite a city's signal; each wears the title Igniter (« Allumeur », «Запал»). « les Cinq Fondateurs »; RU «Пятеро основателей» (owner, 2026-10-12) — the older «Пятёрка основателей» still stands in the RU bundle and the picto label; migrate both to one. Code: `founding_eight`."
+    },
+    {
+      "en": "Founding Vote",
+      "fr": "Vote fondateur",
+      "ru": "Учредительное голосование",
+      "note": "A city's first election, naming its first mayor. It follows First Light and never decides it: a late or failed vote never takes the light away."
+    },
+    {
+      "en": "Raid",
+      "fr": "Raid",
+      "ru": "Рейд",
+      "note": "Many citizens showing up at once for one counted goal, called by a protocol. Plural: Raids / Raids / Рейды. Replaces Deployment (code: `deployments`, module `raids`). Never against another community, a person or a place online."
+    },
+    {
+      "en": "Ping (civic)",
+      "fr": "Ping (civique)",
+      "ru": "Пинг (гражданский)",
+      "note": "Pings = a Zone's call for help, answered by its citizens (module `ping-calls`). Not PING (the bot, the engine), not a Signal (a post inside PING), not Ping ⚡ (answering a Signal)."
+    },
+    {
+      "en": "PING",
+      "fr": "PING",
+      "ru": "PING",
+      "keep": true,
+      "note": "The engine across the Grid for finding people and getting to know a community. A Signal is a post in it; a Ping ⚡ answers a Signal."
+    },
+    {
+      "en": "Signal",
+      "fr": "Signal",
+      "ru": "Сигнал",
+      "note": "A post inside PING (or a HELP Signal). Outside PING and the Signal Torch the word is not used: the Dark Grid shows a trace (« trace », «след»), a decoded square is a Cipher (« Chiffre », «Шифр»), a lost connection went dark."
+    },
+    {
+      "en": "Chair",
+      "fr": "Fauteuil",
+      "ru": "Кресло",
+      "note": "The mayor's office: « le Fauteuil », «Кресло (мэра)» — capitalised. Chair Ledger = « registre du Fauteuil », «реестр Кресла». A Zone's capacity seats stay seats (« places », «места»)."
+    },
+    {
+      "en": "Spots",
+      "fr": "Places",
+      "ru": "Места",
+      "note": "How many citizens can take one Mission at once; the finder holds the first Spot. Replaces shared/mission seats, and the 2026-10-12 name “Hands”. « les Places », «Места». The module is still `mission-seats` and the code still says seat/Hands internally."
+    },
+    {
+      "en": "Circle",
+      "fr": "Cercle",
+      "ru": "Круг",
+      "note": "Everyone a citizen brought in, on the invite panel. Replaces the crew board."
+    },
+    {
+      "en": "Canvas",
+      "fr": "Toile",
+      "ru": "Холст",
+      "note": "A Zone's shared surface to write and draw on (module `zone-board`). Replaces Whiteboard / Blackboard."
+    },
+    {
+      "en": "craft",
+      "fr": "métier",
+      "ru": "ремесло",
+      "note": "What a citizen does in life — a profession, or what stands in its place. \"Your craft\" / « Votre métier » / «Ваше ремесло». Replaces \"your field\" (the Field record keeps its name)."
+    },
+    {
+      "en": "Wallet",
+      "fr": "Portefeuille",
+      "ru": "Кошелёк",
+      "note": "A citizen's own Pulse balance only. Not the Ledger, not a Treasury, not the Pulse Supply."
+    },
+    {
+      "en": "Ledger",
+      "fr": "Grand livre",
+      "ru": "Реестр",
+      "note": "The record of Pulse transactions."
+    },
+    {
+      "en": "Treasury",
+      "fr": "Trésorerie",
+      "ru": "Казна",
+      "note": "A Zone's shared funds (module `bank`). Never the Grid-wide total."
+    },
+    {
+      "en": "Pulse Supply",
+      "fr": "Réserve de Pulse",
+      "ru": "Запас Пульса",
+      "note": "All the Pulse that exists, fixed (module `treasury`). FR « Réserve de Pulse » sits close to the Reserve (« la Réserve », the account rewards are paid from) — say « la Réserve de Pulse » in full."
+    },
+    {
+      "en": "The Hall",
+      "fr": "le Hall",
+      "ru": "Зал",
+      "note": "Where a citizen's honours hang: Feats, Distinctions, Titles (module `game-center`). Replaces Game Center / Achievements."
+    },
+    {
+      "en": "Notices",
+      "fr": "Avis",
+      "ru": "Извещения",
+      "note": "What reaches a citizen's bell. Replaces Notifications / Alerts as a name."
+    },
+    {
+      "en": "Grid Pigeon",
+      "fr": "Pigeon de la Grille",
+      "ru": "Голубь Сетки",
+      "note": "A Hero's living messenger carrying a closed line (module `pigeons`). Replaces Network Pigeon. The pigeons are bio-mechanical, self-aware creatures, never machines."
+    },
+    {
+      "en": "drone pigeon",
+      "fr": "pigeon-drone",
+      "ru": "голубь-дрон",
+      "note": "A nickname for the Grid's bio-hacked pigeons — never a machine you switch off."
+    },
+    {
+      "en": "message packet",
+      "fr": "paquet de messages",
+      "ru": "пакет сообщений",
+      "note": "What a pigeon is to the Grid: a living packet carrying words between rooftops."
+    },
+    {
+      "en": "Signal Torch",
+      "fr": "Torche-Signal",
+      "ru": "Сигнальный факел",
+      "note": "A Hero's light raised in a city they visit, calling its hosts (module `hero-beacon`). Replaces Signal Beacon. Not a Flare."
+    },
+    {
+      "en": "Signals lens",
+      "fr": "Lentille Signaux",
+      "ru": "Линза «Сигналы»",
+      "note": "A Hero's lens on where missions wait and proofs land (module `signals-lens`). Replaces Field Lens. The item is named \"Signals Lens\"."
+    },
+    {
+      "en": "Announcement",
+      "fr": "Annonce",
+      "ru": "Объявление",
+      "note": "A citizen’s notice to their whole Zone. Replaces Shoutout and the 2026-10-12 name “Flare”. « une Annonce », «Объявление». Not a Signal (a post in PING), not a Pings (a Zone’s civic call for help). The module is still `shoutout`."
+    },
+    {
+      "en": "The Lock",
+      "fr": "le Verrou",
+      "ru": "Засов",
+      "note": "The closed door of Wave 1: only a key or an invitation opened it. Replaces \"Pioneer seal\" (a seal is a mark that proves something, never a door)."
+    },
+    {
+      "en": "The Ascent",
+      "fr": "l’Ascension",
+      "ru": "Восхождение",
+      "note": "The ten visible steps of a citizen's progress, each with a plain condition. Replaces XP and the Ladder (code: ensureCitizenLadder.ts)."
+    },
+    {
+      "en": "Cookbook",
+      "fr": "Livre de recettes",
+      "ru": "Поваренная книга",
+      "note": "The Architects' manual, the black book — recipes for building what doesn't exist yet (route /outpost/cookbook, ids staff:*). Never shown to citizens."
+    },
+    {
+      "en": "Library",
+      "fr": "Bibliothèque",
+      "ru": "Библиотека",
+      "note": "The one surface for the books: the Oracle (what exists), the Cookbook (how to build), the Codex (the law). Planned (WS-A)."
+    },
+    {
+      "en": "Anomaly Card",
+      "fr": "Carte Anomalie",
+      "ru": "Карта аномалии",
+      "note": "The Dispatch category for missions that do not follow the rules (decided; not yet its own category in code)."
+    },
+    {
+      "en": "Cursed Card",
+      "fr": "Carte maudite",
+      "ru": "Проклятая карта",
+      "note": "The rare folklore subtype of the Anomaly Card: absurd, harmless, doable (module `mischief`)."
+    },
+    {
+      "en": "Zone Standing",
+      "fr": "Statut de Zone",
+      "ru": "Положение в Зоне",
+      "note": "A citizen's current conduct in one Zone (planned, WS-B). Not Soul — Soul is the lifetime record."
+    },
+    {
+      "en": "Grid Standing",
+      "fr": "Statut de Grille",
+      "ru": "Положение в Сетке",
+      "note": "A citizen's current conduct across the Grid (planned, WS-B). Not Soul."
+    },
+    {
+      "en": "Oracle",
+      "fr": "Oracle",
+      "ru": "Оракул",
+      "note": "The citizens' wiki, the red book — the world's knowledge, its mysteries, its unanswered questions. Replaces \"the Index\" and \"the Redbook\"."
+    },
+    {
+      "en": "The Blackout",
+      "fr": "le Blackout",
+      "ru": "Блэкаут",
+      "note": "The Grid went dark, once, early. Keep the name in every locale; not the real-world internet. The Archives found a recovered map with a red mark on it. The annual World Calendar night is Ghosts at the Gate — do not call it Blackout."
+    },
+    {
+      "en": "The Last Signal",
+      "fr": "le Dernier Signal",
+      "ru": "Последний сигнал",
+      "note": "The serious account: one untraced signal that seemed to keep going from 0°N 0°E after the Blackout. Rumour tier — never confirmed, never a real transmission."
+    },
+    {
+      "en": "The Ketchup Incident",
+      "fr": "l'Incident du ketchup",
+      "ru": "Кетчупный инцидент",
+      "note": "The folklore account: a stain on the recovered map taken for the first Zone mark. Nine tellings, all disagree; the bottle-versus-sachet quarrel is part of the fun. Folklore tier."
+    },
+    {
+      "en": "The Pigeon Protocol",
+      "fr": "le Protocole des Pigeons",
+      "ru": "Голубиный протокол",
+      "note": "The Pigeon Council's own account: the birds put the Grid back up. Its only document is an invoice for bread. Folklore tier — deadpan bureaucracy, never history."
+    },
+    {
+      "en": "Ghosts at the Gate",
+      "fr": "Des fantômes à la Porte",
+      "ru": "Призраки у Врат",
+      "note": "The World Calendar night on 31 October: the Grid’s lamps go out at dusk and each city stays lit only while its people are active. A yearly season, not the one-time Blackout. Formerly called Blackout."
+    },
+    {
+      "en": "Achievements",
+      "fr": "Succès",
+      "ru": "Достижения",
+      "note": "Where a citizen’s Feats, Badges and Titles hang. Replaces “Game Center”, and the 2026-10-12 name “The Hall”. « les Succès », «Достижения». The route, the page key and the module keep their old names (`/game-center`, `page-game-center`).",
+      "forbid": {
+        "fr": [
+          "\\bHall\\b"
+        ],
+        "ru": [
+          "\\bЗал\\b"
+        ]
+      }
+    },
+    {
+      "en": "My Progress",
+      "fr": "Ma progression",
+      "ru": "Мой путь",
+      "note": "A citizen’s own ladder of visible steps — what the 2026-10-12 ledger called “The Ascent”, itself replacing XP and the Ladder. « Ma progression », «Мой путь». Progress stays visible without XP; code keeps `ladder`, `quest` and `ensureCitizenLadder`.",
+      "forbid": {
+        "fr": [
+          "\\bAscent\\b"
+        ],
+        "ru": [
+          "\\bAscent\\b"
+        ]
+      }
+    },
+    {
+      "en": "Grip",
+      "fr": "Grip",
+      "ru": "Грип",
+      "note": "The social mechanic and Seal of presence: two citizens scan each other's Passport in person, and the meeting is recorded. « le Grip » (masc.), «Грип» (masc.) — the NAME is never translated as an ordinary handshake. Its action button reads what it does: \"Confirm Meeting\". Code: grip.ts, /api/grip, table grips, notice type grip."
+    }
+  ],
+  "rules": {
+    "ru": {
+      "forbid": [
+        {
+          "pattern": "[а-яё]\\((а|ла|ась|лась|на|ен|ён)\\)",
+          "why": "gender slash «написал(а)» — use a noun phrase or a passive; never guess a citizen's gender"
+        },
+        {
+          "pattern": "(?<!Первые )(?<=[а-яё0-9,;:»)–—\\-{}] )(Гражданин|Граждан(е|ам|ами|ах)?(?![а-яё])|Основател|Первопроход)",
+          "why": "a kind of person is lower case mid-sentence («гражданин», «основатель», «первопроходец»); only names keep capitals («Первые Первопроходцы»)"
+        },
+        {
+          "pattern": "(?<=[а-яё0-9,;:»)–—\\-{}] )(Мэр(а|у|ом|е|ы|ов|ам|ами|ах)?|Страж(а|у|ем|е|и|ей|ам|ами|ах)?|Турист(а|у|ом|е|ы|ов|ам|ами|ах|ка|ки|ку|кой)?|Казначе(й|я|ю|ем|е|и|ев)|Медиатор(а|у|ом|е|ы|ов)?|Наставни(к|ка|ку|ком|ке|ки|ков|ца|цы)|Якор(ь|я|ю|ем|е|и|ей)|Глашата(й|я|ю|ем|е|и|ев)|Мецена(т|та|ту|том|те|ты|тов)|Посланни(к|ка|ку|ком|ке|ки|ков)|Покровител(ь|я|ю|ем|е|и|ей)|Следопыт(а|у|ом|е|ы|ов)?|Собирател(ь|я|ю|ем|е|и|ей)|Владел(ец|ьца|ьцу|ьцем|ьце|ьцы|ьцев))(?![а-яё])",
+          "why": "a role is lower case mid-sentence («мэр», «страж», «турист», «казначей», «наставник», «якорь»…); names keep capitals (Герой the pass, Архитекторы, Узел)"
+        }
+      ]
+    },
+    "fr": {
+      "forbid": [
+        {
+          "pattern": "\\b(du|le) Soul\\b",
+          "why": "Soul is « l’Âme » (feminine)"
+        },
+        {
+          "pattern": "[a-zé]·e",
+          "why": "point médian — use epicene phrasing instead"
+        },
+        {
+          "pattern": "(?<!Premiers )(?<!Cinq )(?<=[a-zà-ÿ0-9,;:»)’'{}] )(Citoyens?|Fondat(eur|eurs|rice|rices)|Pionni(er|ers|ère|ères))(?![a-zà-ÿ])",
+          "why": "a kind of person is lower case mid-sentence (« citoyen », « fondateur », « pionnier »); only names keep capitals (« les Premiers Pionniers », « les Cinq Fondateurs »)"
+        },
+        {
+          "pattern": "(?<=([a-zà-ÿ0-9,;:»)’'{}] |[lLdD]’))(Maires?|Gardien(ne)?s?|Touristes?|Trésori(er|ère)s?|Médiat(eur|rice)s?|Mentors?|Ancres?|Hérauts?|Mécènes?|Émissaires?|Éclaireu(r|se)s?|Moissonneu(r|se)s?|Sentinelles?)(?![a-zà-ÿ])",
+          "why": "a role is lower case mid-sentence (« maire », « gardien », « touriste », « trésorier », « mentor », « ancre »…); names keep capitals (Héros the pass, Architectes, Nœud)"
+        }
+      ]
+    }
+  }
+}

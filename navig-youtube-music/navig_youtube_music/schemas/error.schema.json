@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://navig.run/plugins/navig-youtube-music/error.schema.json",
+  "title": "navig music typed error",
+  "type": "object",
+  "required": ["code", "category", "message", "hint", "retryable", "details"],
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "APP_NOT_FOUND",
+        "APP_NOT_RUNNING",
+        "APP_UNRESPONSIVE",
+        "APP_RESTARTED",
+        "API_DISABLED",
+        "API_UNREACHABLE",
+        "API_UNAUTHENTICATED",
+        "API_FORBIDDEN",
+        "AUTH_DENIED",
+        "AUTH_TIMEOUT",
+        "AUTH_REQUIRED",
+        "VAULT_UNAVAILABLE",
+        "CDP_UNAVAILABLE",
+        "CDP_NOT_VERIFIED",
+        "CDP_PAGE_NOT_FOUND",
+        "CDP_PROTOCOL_ERROR",
+        "PORT_COLLISION",
+        "NOT_LOGGED_IN",
+        "NO_ACTIVE_TRACK",
+        "INVALID_INPUT",
+        "UNSUPPORTED_CAPABILITY",
+        "TRANSPORT_UNAVAILABLE",
+        "AMBIGUOUS_QUERY",
+        "NO_MATCH",
+        "PLAYBACK_NOT_STARTED",
+        "VERIFICATION_FAILED",
+        "USER_INTERFERENCE",
+        "QUEUE_CONTEXT_MISSING",
+        "DESTRUCTIVE_CONFIRMATION_REQUIRED",
+        "PERMISSION_DENIED",
+        "RATE_LIMITED",
+        "TIMEOUT",
+        "CONNECTION_LOST",
+        "EXPORT_FAILED",
+        "INTERNAL_ERROR"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": ["usage", "resolution", "auth", "transport", "environment", "app-state",
+               "capability", "verification", "operation"]
+    },
+    "message": {"type": "string"},
+    "hint": {"type": "string"},
+    "retryable": {"type": "boolean"},
+    "details": {"type": "object"}
+  }
+}

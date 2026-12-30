@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-r2"
+version = "0.1.0"
+description = "NAVIG R2 — read and write single objects in a Cloudflare R2 bucket over its S3 endpoint, with vault credentials (read-only by default)."
+keywords = ["navig", "cli", "plugin", "cloudflare", "r2", "s3", "release", "updater"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Build Tools",
+]
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "navig" }]
+# Standalone-first: standard library S3 signing, no boto3. Credentials come from the
+# environment or, when navig is on PATH, from its vault.
+dependencies = ["typer>=0.9"]
+
+[project.scripts]
+navig-r2 = "navig_r2:main"
+
+[project.entry-points."navig.commands"]
+r2 = "navig_r2:app"
+
+[tool.setuptools]
+packages = ["navig_r2"]
+
+[tool.navig]
+# Runs on its own (`navig-r2`, no navig needed) AND as `navig r2` inside navig.
+mode = "standalone"

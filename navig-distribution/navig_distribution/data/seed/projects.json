@@ -1,0 +1,402 @@
+[
+  {
+    "id": "schema",
+    "slug": "schema",
+    "name": "Schema",
+    "category": "civic-tech",
+    "secondary_categories": ["persistent-world", "community-os", "civic-network"],
+    "status": "active",
+    "stage": "closed-beta",
+    "website": "https://schema.cx",
+    "repos": [
+      {"host": "github", "repo": "sch8ma/network", "role": "monorepo", "visibility": "private"}
+    ],
+    "languages": ["en", "fr", "ru", "de"],
+    "audiences": [
+      "civic-tech organizers", "local communities", "worldbuilders", "players",
+      "urbanists", "indie devs", "roleplay communities", "local associations"
+    ],
+    "voice": {
+      "tone": "restrained, mythic, precise",
+      "person": "the world speaks plainly; the founder speaks in the first person",
+      "avoid": "hype, invented numbers, false urgency"
+    },
+    "canon": {
+      "terms": {
+        "Grid": "the world",
+        "Cluster": "a country",
+        "Zone": "a city",
+        "Passport": "a citizen's identity in the world",
+        "Mission": "work a citizen accepts",
+        "Proof": "what a citizen submits for review",
+        "Pulse": "earned value, never bought",
+        "Soul": "the lifetime record of what was given"
+      },
+      "confidential": [
+        "invitation keys", "private invite links", "unpublished mechanics",
+        "internal dashboards", "citizen counts that were not read from the board"
+      ],
+      "confusable_pairs": [
+        {"wrong": "Zone for a country", "right": "Cluster is the country; Zone is the city"},
+        {"wrong": "Grid for a city", "right": "Grid is the world; the Atlas is its map"},
+        {"wrong": "a game with a public playable build", "right": "a persistent civic world in closed beta"},
+        {"wrong": "Network for the world", "right": "the world is the Grid"}
+      ],
+      "sealed_names": [
+        "github", "cloudflare", "supabase", "postgres", "playwright", "navig", "cybesis",
+        "myhordes", "die2nite", "popmundo"
+      ],
+      "claims_required": true
+    },
+    "claims": [
+      {"claim": "Schema is a mission operating system for communities, laid over the map of real cities.", "source": "sch8ma/network README"},
+      {"claim": "Live at schema.cx.", "source": "sch8ma/network README"},
+      {"claim": "Zone is a city, Cluster is a country, Grid is the world.", "source": "packages/distribution/data/research/CHANNEL-SCHEMA.md"},
+      {"claim": "It is not a conventional standalone HTML5 game and has no public playable build.", "source": "packages/distribution/data/research/CHANNEL-SCHEMA.md"},
+      {"claim": "It is in closed beta with a key-only door until 1 January 2027.", "source": "packages/distribution/data/research/CHANNEL-SCHEMA.md"},
+      {"claim": "The only thing a stranger can try without an account today is the Passport protocol page.", "source": "packages/distribution/data/research/CHANNEL-SCHEMA.md"}
+    ],
+    "assets": [],
+    "objectives": ["recruit founding city organizers", "grow the Passport protocol"],
+    "attribution": {
+      "ref_param": "ref",
+      "utm_source": "schema",
+      "funnel": ["visit", "passport", "zone_join", "mission", "proof_approved", "return_contribution"]
+    },
+    "allowed_channels": [
+      "game-directory", "browser-game-directory", "startup-directory", "community",
+      "editorial", "civic-network", "devlog", "creator"
+    ],
+    "forbidden_channels": [],
+    "approval_policy": {"require_human_approval": true, "max_risk_for_auto": "low", "min_confidence": "medium"},
+    "competitors": ["Nextdoor", "Discord communities", "civic-tech platforms"],
+    "constraints": ["no-playable-build"],
+    "verified_at": "2026-10-19"
+  },
+  {
+    "id": "navig",
+    "slug": "navig",
+    "name": "NAVIG",
+    "category": "developer-tools",
+    "secondary_categories": ["ai-agents", "automation", "desktop-os", "open-source"],
+    "status": "active",
+    "stage": "released",
+    "website": "https://navig.run",
+    "repos": [
+      {"host": "github", "repo": "navig-run/labs", "role": "monorepo", "visibility": "private"},
+      {"host": "github", "repo": "navig-run/core", "role": "cli", "visibility": "public"},
+      {"host": "github", "repo": "navig-run/registry", "role": "content-index", "visibility": "public"}
+    ],
+    "languages": ["en"],
+    "audiences": [
+      "developers", "AI agent builders", "automation engineers", "open-source maintainers",
+      "system administrators", "power users"
+    ],
+    "voice": {
+      "tone": "technical, exact, dry",
+      "person": "the project speaks; no first-person founder voice",
+      "avoid": "vague AI promises, hype, benchmark claims without evidence"
+    },
+    "canon": {
+      "terms": {
+        "Plugin": "a package that extends NAVIG itself",
+        "Skill": "knowledge, a SKILL.md",
+        "Space": "a workshop with .navig/",
+        "Block": "an outcome applied and proven by a receipt",
+        "Brain": "the machine the daemon runs on"
+      },
+      "confidential": ["private keys", "customer data", "vault contents", "internal hosts"],
+      "confusable_pairs": [
+        {"wrong": "an AI chatbot", "right": "an operator OS that plans, acts and verifies"},
+        {"wrong": "a plugin for a single CLI", "right": "a kernel, a userland of plugins, and a desktop shell"}
+      ],
+      "sealed_names": ["hestia"],
+      "claims_required": true
+    },
+    "claims": [
+      {"claim": "NAVIG is a terminal-first infrastructure CLI with multi-host SSH management, an encrypted vault, an AI operator layer and memory.", "source": "navig-run/core pyproject.toml"},
+      {"claim": "NAVIG OS is a lightweight, cross-platform desktop environment with VS Code-style window management.", "source": "navig-run/os README"},
+      {"claim": "The registry is the index of installable NAVIG content: spaces, skills, personas, blocks, lenses and templates.", "source": "navig-run/registry README"},
+      {"claim": "The CLI is published as a Python package named navig.", "source": "local environment: navig 3.25.0 installed 2026-10-19"}
+    ],
+    "assets": [],
+    "objectives": ["developer adoption", "registry content installs"],
+    "attribution": {
+      "ref_param": "ref",
+      "utm_source": "navig",
+      "funnel": ["visit", "documentation", "installation", "activation", "continued_use"]
+    },
+    "allowed_channels": ["startup-directory", "ai-directory", "community", "editorial", "devlog", "social"],
+    "forbidden_channels": ["game-directory", "browser-game-directory", "civic-network"],
+    "approval_policy": {"require_human_approval": true, "max_risk_for_auto": "low", "min_confidence": "high"},
+    "competitors": ["plain shell scripts", "agent frameworks", "desktop automation tools"],
+    "constraints": [],
+    "verified_at": "2026-10-19"
+  },
+  {
+    "id": "cybesis",
+    "slug": "cybesis",
+    "name": "Cybesis Studios",
+    "category": "creative-studio",
+    "secondary_categories": ["software-services", "design", "production"],
+    "status": "active",
+    "stage": "operating",
+    "website": null,
+    "repos": [
+      {"host": "github", "repo": "cybesis/studios", "role": "monorepo", "visibility": "private"}
+    ],
+    "languages": ["en", "fr"],
+    "audiences": ["founders", "designers", "creative technologists", "agencies", "producers"],
+    "voice": {
+      "tone": "confident, concrete, show the work",
+      "person": "the studio speaks in the first person plural",
+      "avoid": "unattributed client names, invented case studies"
+    },
+    "canon": {
+      "confidential": ["client names without written permission", "contract terms", "unreleased client work"],
+      "sealed_names": [],
+      "claims_required": true
+    },
+    "claims": [
+      {"claim": "Cybesis Studios is a monorepo covering the web platform, forge (build/automation), docs, status and tooling.", "source": "cybesis/studios README"}
+    ],
+    "assets": [],
+    "objectives": ["inbound project enquiries"],
+    "attribution": {"ref_param": "ref", "utm_source": "cybesis", "funnel": ["visit", "case_study", "enquiry"]},
+    "allowed_channels": ["creator", "editorial", "community", "startup-directory"],
+    "forbidden_channels": ["game-directory", "browser-game-directory"],
+    "approval_policy": {"require_human_approval": true, "max_risk_for_auto": "low", "min_confidence": "high"},
+    "competitors": [],
+    "constraints": [],
+    "verified_at": "2026-10-19"
+  },
+  {
+    "id": "nobicast",
+    "slug": "nobicast",
+    "name": "NobiCast / NobiWave",
+    "category": "audio",
+    "secondary_categories": ["podcast-platform", "broadcasting", "creator-tools"],
+    "status": "active",
+    "stage": "in-development",
+    "website": null,
+    "repos": [
+      {"host": "github", "repo": "sch8ma/nobicast", "role": "monorepo", "visibility": "private"},
+      {"host": "github", "repo": "nobicast/nobicast_app", "role": "app", "visibility": "private"}
+    ],
+    "languages": ["en", "fr"],
+    "audiences": ["podcasters", "audio producers", "radio hosts", "creators", "musicians"],
+    "voice": {
+      "tone": "warm, practical, sound-first",
+      "person": "the product speaks; hosts speak for themselves",
+      "avoid": "fake listener numbers, invented shows"
+    },
+    "canon": {
+      "confidential": ["unreleased shows", "listener analytics", "artist contracts"],
+      "sealed_names": [],
+      "claims_required": true
+    },
+    "claims": [
+      {"claim": "NobiCast is a podcast platform built on Cloudflare D1 with a React SPA.", "source": "nobicast/nobicast_app README"},
+      {"claim": "NobiWave is an app inside the NobiCast monorepo (apps/nobiwave-app).", "source": "sch8ma/nobicast package.json scripts"}
+    ],
+    "assets": [],
+    "objectives": ["first creator signups"],
+    "attribution": {"ref_param": "ref", "utm_source": "nobicast", "funnel": ["visit", "interest", "signup", "first_creation", "continued_use"]},
+    "allowed_channels": ["community", "creator", "editorial", "startup-directory"],
+    "forbidden_channels": ["game-directory", "browser-game-directory", "civic-network"],
+    "approval_policy": {"require_human_approval": true, "max_risk_for_auto": "low", "min_confidence": "medium"},
+    "competitors": ["Anchor", "Podbean", "Buzzsprout", "Transistor"],
+    "constraints": [],
+    "verified_at": "2026-10-19"
+  },
+  {
+    "id": "gaze",
+    "slug": "gaze",
+    "name": "Gaze.ink",
+    "category": "reading-app",
+    "secondary_categories": ["long-form", "publishing", "design"],
+    "status": "active",
+    "stage": "released",
+    "website": "https://gaze.ink",
+    "repos": [
+      {"host": "github", "repo": "cybesis/gaze", "role": "app", "visibility": "private"}
+    ],
+    "languages": ["en"],
+    "audiences": ["readers", "long-form writers", "designers", "productivity users"],
+    "voice": {
+      "tone": "calm, literary, restrained",
+      "person": "the product speaks",
+      "avoid": "clickbait, invented readership numbers"
+    },
+    "canon": {
+      "confidential": ["reader analytics", "unreleased publications"],
+      "sealed_names": [],
+      "claims_required": true
+    },
+    "claims": [
+      {"claim": "Gaze is an immersive swipe-reading app for long-form content.", "source": "cybesis/gaze README"},
+      {"claim": "Live at gaze.ink.", "source": "cybesis/gaze README"}
+    ],
+    "assets": [],
+    "objectives": ["reader installs"],
+    "attribution": {"ref_param": "ref", "utm_source": "gaze", "funnel": ["visit", "install", "first_read", "return_read"]},
+    "allowed_channels": ["startup-directory", "community", "editorial", "creator"],
+    "forbidden_channels": ["game-directory", "browser-game-directory", "civic-network"],
+    "approval_policy": {"require_human_approval": true, "max_risk_for_auto": "low", "min_confidence": "medium"},
+    "competitors": ["Pocket", "Instapaper", "Matter"],
+    "constraints": [],
+    "verified_at": "2026-10-19"
+  },
+  {
+    "id": "grabnite",
+    "slug": "grabnite",
+    "name": "Grabnite",
+    "category": "ecommerce",
+    "secondary_categories": ["daily-deals", "flash-sales"],
+    "status": "active",
+    "stage": "in-development",
+    "website": null,
+    "repos": [
+      {"host": "github", "repo": "cybesis/grabnite", "role": "app", "visibility": "private"}
+    ],
+    "languages": ["en", "fr"],
+    "audiences": ["bargain hunters", "shoppers", "deal seekers"],
+    "voice": {
+      "tone": "playful, pirate-flavoured, short",
+      "person": "the shop speaks",
+      "avoid": "fake discounts, invented stock, urgency that is not real"
+    },
+    "canon": {
+      "confidential": ["supplier names", "margins", "unlaunched stock lists"],
+      "sealed_names": [],
+      "claims_required": true
+    },
+    "claims": [
+      {"claim": "Grabnite is a pirate-themed daily flash sale e-commerce platform built around a 'Treasure of the Day'.", "source": "cybesis/grabnite README"}
+    ],
+    "assets": [],
+    "objectives": ["first buyers"],
+    "attribution": {"ref_param": "ref", "utm_source": "grabnite", "funnel": ["visit", "product_view", "checkout", "repeat_purchase"]},
+    "allowed_channels": ["startup-directory", "community", "social"],
+    "forbidden_channels": ["game-directory", "browser-game-directory", "civic-network", "editorial"],
+    "approval_policy": {"require_human_approval": true, "max_risk_for_auto": "low", "min_confidence": "medium"},
+    "competitors": ["daily deal sites"],
+    "constraints": [],
+    "verified_at": "2026-10-19"
+  },
+  {
+    "id": "wakeupnerd",
+    "slug": "wakeupnerd",
+    "name": "WakeUpNerd",
+    "category": "game",
+    "secondary_categories": ["web-game", "terminal-aesthetic"],
+    "status": "active",
+    "stage": "in-development",
+    "website": null,
+    "repos": [
+      {"host": "github", "repo": "sch8ma/wakeupnerd", "role": "app", "visibility": "private"}
+    ],
+    "languages": ["en"],
+    "audiences": ["players", "developer-humour fans", "terminal enthusiasts", "indie devs"],
+    "voice": {
+      "tone": "deadpan, terminal, dry humour",
+      "person": "the game speaks",
+      "avoid": "explaining the joke, fake player counts"
+    },
+    "canon": {
+      "confidential": ["unreleased levels", "internal build links"],
+      "sealed_names": [],
+      "claims_required": true
+    },
+    "claims": [
+      {"claim": "WakeUpNerd is an interactive, Matrix-themed web game featuring a terminal interface.", "source": "sch8ma/wakeupnerd README"}
+    ],
+    "assets": [],
+    "objectives": ["first players"],
+    "attribution": {"ref_param": "ref", "utm_source": "wakeupnerd", "funnel": ["visit", "play", "return_play"]},
+    "allowed_channels": ["game-directory", "browser-game-directory", "community", "social", "devlog"],
+    "forbidden_channels": ["civic-network", "editorial"],
+    "approval_policy": {"require_human_approval": true, "max_risk_for_auto": "low", "min_confidence": "medium"},
+    "competitors": [],
+    "constraints": [],
+    "verified_at": "2026-10-19"
+  },
+  {
+    "id": "getbossed",
+    "slug": "getbossed",
+    "name": "GetBossed",
+    "category": "unknown",
+    "secondary_categories": [],
+    "status": "needs-classification",
+    "stage": "unknown",
+    "website": null,
+    "repos": [{"host": "github", "repo": "cybesis/getbossed", "role": "app", "visibility": "private"}],
+    "languages": ["en"],
+    "audiences": [],
+    "voice": {},
+    "canon": {"confidential": [], "sealed_names": [], "claims_required": true},
+    "claims": [],
+    "assets": [],
+    "objectives": [],
+    "attribution": {"ref_param": "ref", "funnel": []},
+    "allowed_channels": [],
+    "forbidden_channels": [],
+    "approval_policy": {"require_human_approval": true, "max_risk_for_auto": "low", "min_confidence": "high"},
+    "competitors": [],
+    "constraints": ["needs-classification"],
+    "verified_at": null,
+    "notes": "The repository has no README and no description. Classify the product from its code before any channel is suggested."
+  },
+  {
+    "id": "mousefy",
+    "slug": "mousefy",
+    "name": "Mousefy",
+    "category": "unknown",
+    "secondary_categories": [],
+    "status": "needs-classification",
+    "stage": "unknown",
+    "website": null,
+    "repos": [{"host": "github", "repo": "cybesis/mousefy", "role": "app", "visibility": "private"}],
+    "languages": ["en"],
+    "audiences": [],
+    "voice": {},
+    "canon": {"confidential": [], "sealed_names": [], "claims_required": true},
+    "claims": [],
+    "assets": [],
+    "objectives": [],
+    "attribution": {"ref_param": "ref", "funnel": []},
+    "allowed_channels": [],
+    "forbidden_channels": [],
+    "approval_policy": {"require_human_approval": true, "max_risk_for_auto": "low", "min_confidence": "high"},
+    "competitors": [],
+    "constraints": ["needs-classification"],
+    "verified_at": null,
+    "notes": "No README and no description. Classify before planning."
+  },
+  {
+    "id": "onebuckhero",
+    "slug": "onebuckhero",
+    "name": "OneBuckHero",
+    "category": "unknown",
+    "secondary_categories": [],
+    "status": "needs-classification",
+    "stage": "unknown",
+    "website": null,
+    "repos": [{"host": "github", "repo": "cybesis/onebuckhero", "role": "app", "visibility": "private"}],
+    "languages": ["en"],
+    "audiences": [],
+    "voice": {},
+    "canon": {"confidential": [], "sealed_names": [], "claims_required": true},
+    "claims": [],
+    "assets": [],
+    "objectives": [],
+    "attribution": {"ref_param": "ref", "funnel": []},
+    "allowed_channels": [],
+    "forbidden_channels": [],
+    "approval_policy": {"require_human_approval": true, "max_risk_for_auto": "low", "min_confidence": "high"},
+    "competitors": [],
+    "constraints": ["needs-classification"],
+    "verified_at": null,
+    "notes": "No README and no description. Classify before planning."
+  }
+]

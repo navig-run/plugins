@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://navig.run/plugins/navig-youtube-music/envelope.schema.json",
+  "title": "navig music JSON envelope",
+  "description": "schema_version 1.0 — every `navig music --json` command and MCP tool result.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "request_id",
+    "app",
+    "action",
+    "ok",
+    "timestamp",
+    "selected_transport",
+    "data",
+    "error",
+    "verification",
+    "warnings",
+    "meta"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "request_id": {"type": "string", "minLength": 8, "maxLength": 64},
+    "app": {"type": "string", "enum": ["youtube-music"]},
+    "action": {"type": "string", "minLength": 1},
+    "ok": {"type": "boolean"},
+    "timestamp": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"},
+    "selected_transport": {"type": "string"},
+    "data": {},
+    "error": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "error.schema.json"}
+      ]
+    },
+    "verification": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object"}
+      ]
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "meta": {
+      "type": "object",
+      "required": ["plugin_version", "app_version", "schema_version", "duration_ms"],
+      "additionalProperties": false,
+      "properties": {
+        "plugin_version": {"type": "string"},
+        "app_version": {"type": "string"},
+        "schema_version": {"type": "string"},
+        "duration_ms": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

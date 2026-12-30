@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://navig.run/plugins/navig-youtube-music/queue.schema.json",
+  "title": "navig music queue",
+  "type": "object",
+  "required": ["items", "count", "store_hooked", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "video_id", "title"],
+        "additionalProperties": false,
+        "properties": {
+          "index": {"type": "integer", "minimum": 0},
+          "video_id": {"type": "string"},
+          "title": {"type": "string"}
+        }
+      }
+    },
+    "count": {"type": "integer", "minimum": 0},
+    "store_hooked": {
+      "type": "boolean",
+      "description": "Whether the app's YTM store is hooked; when false titles may be sparse."
+    },
+    "provenance": {"type": "string"}
+  }
+}

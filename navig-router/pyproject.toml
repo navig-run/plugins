@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-router"
+version = "0.1.0"
+description = "NAVIG Router: one native OpenAI- and Anthropic-compatible LLM endpoint over every provider you already have keys for — aliases, fallbacks, retries, cost and latency accounting."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "router", "llm", "openai", "anthropic", "litellm", "gateway"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# An extension: the gateway (aiohttp) mounts the routes and the NAVIG vault resolves
+# keys. Every heavy import is inside a function, so the plugin imports without a daemon.
+dependencies = ["navig>=3.33.0", "typer>=0.14.0", "rich>=13.7.0", "httpx>=0.27.0"]
+
+[project.scripts]
+navig-router = "navig_router.cli:main"
+
+[project.entry-points."navig.plugins"]
+router = "navig_router.plugin"
+
+[project.entry-points."navig.commands"]
+router = "navig_router.commands.router:router_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_router*"]
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.navig]
+# Lives inside NAVIG: the vault, the module gate and the gateway are its substrate.
+mode = "extension"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

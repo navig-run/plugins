@@ -1,0 +1,28 @@
+{
+  "url": "https://music.youtube.com/search?q=daft+punk",
+  "title": "daft punk - YouTube Music",
+  "count": 8,
+  "rows": [
+    {"index": 0, "title": "Daft Punk", "columns": ["Daft Punk", "Artist"], "fixed": [],
+     "href": "browse/UCRr1xG_2WIDs18a6cIiCxeA", "videoId": null,
+     "browseId": "UCRr1xG_2WIDs18a6cIiCxeA", "pageType": "MUSIC_PAGE_TYPE_ARTIST",
+     "playlistId": null, "subtitle_text": ""},
+    {"index": 1, "title": "Random Access Memories", "columns": ["Random Access Memories",
+     "Album · Daft Punk · 2013"], "fixed": [], "href": "browse/MPREb_K8qWMWVqXGi",
+     "videoId": null, "browseId": "MPREb_K8qWMWVqXGi",
+     "pageType": "MUSIC_PAGE_TYPE_ALBUM", "playlistId": null, "subtitle_text": ""},
+    {"index": 2, "title": "One More Time", "columns": ["One More Time", "Song · Daft Punk"],
+     "fixed": ["5:20"], "href": "watch?v=FGBhQbmPwH8", "videoId": "FGBhQbmPwH8",
+     "browseId": null, "pageType": null, "playlistId": null, "subtitle_text": ""},
+    {"index": 3, "title": "\u200e", "columns": [], "fixed": [], "href": "watch?v=zzzzzzzzzzz",
+     "videoId": "zzzzzzzzzzz", "browseId": null, "pageType": null, "playlistId": null,
+     "subtitle_text": ""},
+    {"index": 4, "title": "Ambience", "columns": ["Ambience", "Playlist"], "fixed": [],
+     "href": "playlist?list=PLa4PpHGkgaKHB_BM3y5f1EVbDM4l7KhIv", "videoId": null,
+     "browseId": "VLPLa4PpHGkgaKHB_BM3y5f1EVbDM4l7KhIv",
+     "pageType": "MUSIC_PAGE_TYPE_PLAYLIST", "playlistId": null, "subtitle_text": ""},
+    {"index": 5, "title": "Shuffle all", "columns": ["Shuffle all"], "fixed": [],
+     "href": "watch?playlist=MLCT", "videoId": null, "browseId": null, "pageType": null,
+     "playlistId": "MLCT", "subtitle_text": ""}
+  ]
+}

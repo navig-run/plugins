@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://navig.run/plugins/navig-youtube-music/input.schema.json",
+  "title": "navig music capability inputs",
+  "description": "Structured input accepted by each capability id (CLI flags / MCP tool arguments).",
+  "type": "object",
+  "$defs": {
+    "none": {"type": "object", "additionalProperties": false, "properties": {}},
+    "attach": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approve": {"type": "boolean", "default": false,
+          "description": "Click the app's Allow button over CDP (explicit human opt-in)."},
+        "force": {"type": "boolean", "default": false,
+          "description": "Re-pair even when the stored token still works."}
+      }
+    },
+    "play": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "query": {"type": "string", "description": "What to play."},
+        "type": {"type": "string", "enum": ["song", "album", "artist", "playlist", "auto"]},
+        "video_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{11}$"},
+        "playlist_id": {"type": "string"},
+        "pick": {"type": "integer", "minimum": 1, "description": "1-based search candidate."},
+        "liked": {"type": "boolean", "description": "Play the Liked Music playlist."}
+      }
+    },
+    "search": {
+      "type": "object",
+      "required": ["query"],
+      "additionalProperties": false,
+      "properties": {
+        "query": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "enum": ["song", "album", "artist", "playlist", "auto"]},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 50}
+      }
+    },
+    "seek": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position_seconds": {"type": "number", "minimum": 0},
+        "relative_seconds": {"type": "number"}
+      },
+      "oneOf": [{"required": ["position_seconds"]}, {"required": ["relative_seconds"]}]
+    },
+    "volume": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"level": {"type": ["integer", "null"], "minimum": 0, "maximum": 100}}
+    },
+    "repeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"mode": {"type": "string", "enum": ["off", "all", "one", "toggle"]}}
+    },
+    "shuffle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"enabled": {"type": "boolean"}}
+    },
+    "like": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"liked": {"type": "boolean"}}
+    },
+    "queue_add": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "query": {"type": "string"},
+        "video_id": {"type": "string"},
+        "playlist_id": {"type": "string"},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 25}
+      }
+    },
+    "queue_clear": {
+      "type": "object",
+      "required": ["confirm"],
+      "additionalProperties": false,
+      "properties": {"confirm": {"type": "boolean", "const": true}}
+    },
+    "queue_remove": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"video_id": {"type": "string"}},
+      "description": "UNSUPPORTED on this app build — no per-item removal interface exists."
+    },
+    "playlists_show": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "playlist_id": {"type": "string"},
+        "name": {"type": "string"}
+      }
+    },
+    "playlists_play": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "playlist_id": {"type": "string"},
+        "name": {"type": "string"}
+      }
+    },
+    "library_search": {
+      "type": "object",
+      "required": ["query"],
+      "additionalProperties": false,
+      "properties": {
+        "query": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "enum": ["song", "playlist"]},
+        "limit": {"type": "integer", "minimum": 1}
+      }
+    },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {"type": "string", "enum": ["auto", "app", "events", "both"]},
+        "limit": {"type": "integer", "minimum": 1},
+        "since": {"type": "string"}
+      }
+    },
+    "watch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "duration_seconds": {"type": "number", "minimum": 0},
+        "max_events": {"type": "integer", "minimum": 1},
+        "record": {"type": "boolean", "default": false}
+      }
+    },
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {"type": "string", "enum": ["json", "jsonl", "csv", "markdown", "zip"]},
+        "out": {"type": "string"},
+        "include": {"type": "array", "items": {"type": "string"}},
+        "history_source": {"type": "string", "enum": ["auto", "app", "events", "both"]}
+      }
+    },
+    "screenshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "out": {"type": "string"},
+        "full_page": {"type": "boolean", "default": false}
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"out": {"type": "string"}}
+    }
+  }
+}

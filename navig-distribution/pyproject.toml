@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-distribution"
+version = "0.8.3"
+description = "Distribution for NAVIG OS: project-scoped channel research, eligibility, campaigns, block-level content, identities, approvals and a publication journal."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "distribution", "publishing", "channels", "campaigns", "content"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# An extension: it uses core's store, module gate, platform paths, console
+# helpers and scheduler. Every `navig` import is inside a function so the CLI
+# stays fast and a partial install degrades instead of crashing.
+dependencies = ["navig>=3.33.0", "typer>=0.14.0", "rich>=13.7.0"]
+
+[project.scripts]
+navig-distribution = "navig_distribution.cli:main"
+
+# Discovered by navig.core.plugins.load_entry_point_plugins() at gateway boot;
+# register() adds the module tile and mounts the deck routes.
+[project.entry-points."navig.plugins"]
+distribution = "navig_distribution.plugin"
+
+# Which Telegram outreach identities the funnel can post from, for coding agents via
+# `navig capabilities` and the MCP navig_capabilities tool. Presence only.
+[project.entry-points."navig.capabilities"]
+distribution = "navig_distribution.capabilities:probe"
+
+# Discovered by navig.cli.registration — `navig distribution ...`.
+[project.entry-points."navig.commands"]
+distribution = "navig_distribution.commands.distribution:distribution_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_distribution*"]
+
+[tool.setuptools.package-data]
+navig_distribution = ["data/seed/*.json", "data/seed/*.jsonl", "data/seed/*.md",
+                      "data/seed/drafts/*.json", "data/seed/evidence/*.md"]
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.navig]
+# Runs inside NAVIG only: it owns no transport and no account store.
+mode = "extension"
+

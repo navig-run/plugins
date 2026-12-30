@@ -1,0 +1,53 @@
+{
+  "month": "2026-10",
+  "operator": "you",
+  "space": "navig",
+  "locale": "en",
+  "counts": {
+    "commits": 34,
+    "files_changed": 218,
+    "sessions": 48,
+    "commands": 1204,
+    "blocks": 3,
+    "deliverables": 2,
+    "incidents": 4,
+    "self_healed": 3
+  },
+  "weekly": {
+    "title": "Sessions per week",
+    "labels": ["W1", "W2", "W3", "W4"],
+    "series": [
+      { "name": "Sessions", "values": [9, 14, 11, 14] },
+      { "name": "Incidents", "values": [2, 1, 0, 1] }
+    ]
+  },
+  "shipped": [
+    { "what": "z.ai GLM provider (GLM-5.3 / Flash / FlashX)", "ref": "providers/types.py" },
+    { "what": "Deliverables plugin: docx + pptx emitters", "ref": "plugins/navig-deliverables" },
+    { "what": "Five AutoClaw-parity plans", "ref": ".navig/plans/plan-autoclaw-parity.md" }
+  ],
+  "spend": {
+    "tokens_in": 12840000,
+    "tokens_out": 942000,
+    "usd": 41.2,
+    "by_provider": {
+      "deepseek": 28.8,
+      "zai": 12.4
+    }
+  },
+  "at_risk": [
+    {
+      "what": "2 unreadable vault items",
+      "why": "openai and telegram entries from June have never decrypted"
+    },
+    {
+      "what": "Stripe still in test mode",
+      "why": "no paid tier can activate until checkout goes live"
+    }
+  ],
+  "next": [
+    "Live-audit the GLM provider with a Coding Plan key",
+    "Generate the skills library inventory",
+    "Wire xlsx as the third emitter (M2)"
+  ]
+}

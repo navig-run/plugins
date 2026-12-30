@@ -1,0 +1,16 @@
+{
+  "id": "draft_newrpg_A_newrpg",
+  "channelId": "newrpg",
+  "destination": "https://newrpg.com/add-game",
+  "identityId": "world-schema",
+  "campaignId": "high-fit-directories",
+  "narrative": "A",
+  "language": "en",
+  "title": "A persistent world drawn on the map of your city",
+  "body": "Schema is a persistent browser world laid over the map of real cities. Join your city, take missions with the people there, and keep a record of what you did.\n\nSchema is a persistent browser world drawn on the map of real cities. A city is a Zone, its people are citizens. Take a Mission, do it where you live, submit proof, and let your Zone review it. Your Passport keeps the record.\n\nFind your city on the map. If it is dark, you can be one of the five that lights it.\n\nhttps://schema.cx/?ref=newrpg&utm_source=newrpg&utm_medium=directory&utm_campaign=high-fit-directories&utm_content=a",
+  "canonicalUrl": "https://schema.cx/?ref=newrpg&utm_source=newrpg&utm_medium=directory&utm_campaign=high-fit-directories&utm_content=a",
+  "assets": [],
+  "contentVersion": 1,
+  "createdAt": "2026-10-18T20:39:54.242Z",
+  "contentHash": "ed8319ddc3b27a510e44cbfb46ed4478cdebd202fc9962867e97276398d6e034"
+}

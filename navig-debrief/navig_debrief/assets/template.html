@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<div class="rail-toggle" id="rail-toggle" role="button" tabindex="0" aria-label="Toggle navigation">☰</div>
+
+<aside class="rail" id="rail">
+  <div class="brand"><span class="brand-mark"></span> DEBRIEF</div>
+  <div class="rail-sub">session · visual</div>
+  <nav class="nav" id="nav">{{NAV}}</nav>
+  <div class="rail-foot">
+    <button class="ghost" id="search-open"><span>Search</span><kbd>Ctrl K</kbd></button>
+    <div class="rail-row">
+      <button class="ghost small" id="theme-toggle">Light</button>
+      <button class="ghost small" id="print-btn">Print</button>
+    </div>
+    <div class="rail-note">generated {{GENERATED}}</div>
+  </div>
+</aside>
+
+<main class="main" id="main">
+{{BODY}}
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Deterministic facts from the session transcript<span class="sep">·</span>story sections authored by the agent</span>
+    <span class="dim">{{FOOT_META}} · nav: 1–9 · j/k · Ctrl K</span>
+  </div>
+</footer>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette-box">
+    <input id="palette-input" type="text" placeholder="Jump to a section…" autocomplete="off" spellcheck="false">
+    <div class="palette-list" id="palette-list"></div>
+    <div class="palette-hint">Enter to open · Esc to close</div>
+  </div>
+</div>
+
+<!-- Loaded at the end of <body>, without defer: the diagrams must be configured
+     before mermaid's own auto-start runs, or they render with the default theme.
+     Markmap's libraries are pinned and loaded directly — the autoloader probes
+     two CDNs for the fastest one first, which is a 5 s stall before a diagram. -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markmap-lib@0.18.12/dist/browser/index.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markmap-view@0.18.12/dist/browser/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.min.js"></script>
+<script id="debrief-data" type="application/json">{{DATA}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

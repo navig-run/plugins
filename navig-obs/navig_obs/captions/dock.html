@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Language</title>
+<style>
+  :root {
+    --bg: #0a0d12; --panel: #11151c; --line: #343c4d; --ink: #edf0f5; --dim: #a1a9b8;
+    --red: #d63a32; --green: #3fb27f; --amber: #e0a63a;
+    --mono: "Fira Code", "JetBrains Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; background: var(--bg); color: var(--ink); font: 13px/1.4 var(--mono); }
+  h1 { margin: 0 0 10px; font-size: 12px; letter-spacing: .18em; color: var(--dim); font-weight: 600; }
+  h1 b { color: var(--red); font-weight: 600; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 6px; margin-bottom: 10px; }
+  button {
+    font: 600 12px var(--mono); letter-spacing: .12em; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 3px; padding: 10px 6px; cursor: pointer;
+  }
+  button:hover { border-color: var(--dim); }
+  button:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+  button[aria-pressed="true"] { border-color: var(--red); background: #2a1214; }
+  button:disabled { opacity: .5; cursor: progress; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0 0 10px; }
+  dt { color: var(--dim); }
+  dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ok { color: var(--green); } .bad { color: var(--red); } .warn { color: var(--amber); }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tools button { padding: 7px 6px; font-size: 11px; }
+  #msg { min-height: 1.4em; margin-top: 8px; color: var(--amber); font-size: 12px; }
+  #last { color: var(--dim); font-style: italic; white-space: normal; }
+</style>
+</head>
+<body>
+  <h1><b>{{SHOW}}</b> // LIVE LANGUAGE</h1>
+  <div class="modes" role="group" aria-label="Spoken language">
+    <button id="fr" data-act="on" data-lang="fr" aria-pressed="false">FR</button>
+    <button id="ru" data-act="on" data-lang="ru" aria-pressed="false">RU</button>
+    <button id="std" data-act="off" aria-pressed="false">STANDARD</button>
+  </div>
+  <dl>
+    <dt>Microphone</dt><dd id="mic">—</dd>
+    <dt>Recognition</dt><dd id="rec">—</dd>
+    <dt>Translation</dt><dd id="tr">—</dd>
+    <dt>Subtitles</dt><dd id="sub">—</dd>
+    <dt>Stream</dt><dd id="stream">—</dd>
+    <dt>Latency</dt><dd id="lat">—</dd>
+    <dt>Last</dt><dd id="last">—</dd>
+  </dl>
+  <div class="tools">
+    <button data-act="clear">CLEAR SUBTITLES</button>
+    <button data-act="restart">RESTART RECOGNITION</button>
+  </div>
+  <div id="msg" role="status" aria-live="polite"></div>
+<script>
+  "use strict";
+  var API = "/api/deck/obs/captions";
+  var $ = function (id) { return document.getElementById(id); };
+  var busy = false;
+
+  function set(id, text, cls) { var el = $(id); el.textContent = text; el.className = cls || ""; }
+
+  function render(d) {
+    var c = d.control || {}, s = d.status || {}, alive = !!s.alive;
+    var on = c.enabled && alive;
+    $("fr").setAttribute("aria-pressed", String(on && c.lang === "fr"));
+    $("ru").setAttribute("aria-pressed", String(on && c.lang === "ru"));
+    $("std").setAttribute("aria-pressed", String(!c.enabled));
+    set("mic", s.device || "—", alive ? "ok" : "");
+    if (s.state === "error") set("rec", "ERROR — " + (s.error || "see log"), "bad");
+    else if (alive) set("rec", "ACTIVE · " + (s.lang || c.lang || "").toUpperCase() + " · " + (s.model || "") + " " + (s.compute || ""), "ok");
+    else if (c.enabled) set("rec", "NOT RUNNING", "warn");
+    else set("rec", "OFF", "");
+    set("tr", on ? "ENGLISH" : "—", on ? "ok" : "");
+    set("sub", on ? "ON" : "OFF", on ? "ok" : "");
+    var st = d.stream || {};
+    if (st.error) set("stream", "OBS unreachable", "bad");
+    else if (st.reconnecting) set("stream", "RECONNECTING", "warn");
+    else set("stream", st.live ? "LIVE" : "not live", st.live ? "ok" : "");
+    set("lat", s.captions ? ("median " + s.latency_median_s + " s · p95 " + s.latency_p95_s + " s · " + s.captions + " lines") : "—");
+    set("last", s.last_caption || "—");
+    var w = (s.warnings || [])[0];
+    if (w && !busy) $("msg").textContent = w;
+  }
+
+  function load() {
+    fetch(API, { cache: "no-store" }).then(function (r) { return r.json(); }).then(render)
+      .catch(function () { set("rec", "NAVIG unreachable", "bad"); });
+  }
+
+  function act(btn) {
+    if (busy) return;
+    busy = true;
+    var buttons = document.querySelectorAll("button");
+    buttons.forEach(function (b) { b.disabled = true; });
+    $("msg").textContent = btn.dataset.act === "on" ? "Starting… (the first start loads the model)" : "Working…";
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: btn.dataset.act, lang: btn.dataset.lang || null }),
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        $("msg").textContent = x.ok ? "" : (x.j.error || "Refused");
+        if (x.j && x.j.status) render(x.j);
+      })
+      .catch(function () { $("msg").textContent = "NAVIG unreachable"; })
+      .finally(function () {
+        busy = false;
+        buttons.forEach(function (b) { b.disabled = false; });
+        load();
+      });
+  }
+
+  document.querySelectorAll("button").forEach(function (b) {
+    b.addEventListener("click", function () { act(b); });
+  });
+  load();
+  setInterval(load, 2000);
+</script>
+</body>
+</html>

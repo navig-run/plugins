@@ -1,0 +1,89 @@
+{
+  "$comment": "Distribution phases — the launch calendar stages from the mission brief §13, plus the four track names the research uses for channels that are not directories. A channel's `campaign` field names ONE phase: the first track that will use it. A campaign (data/campaigns/campaigns.json) is a creative project that runs ACROSS phases; do not confuse the two, and do not let a channel name a campaign id here.",
+  "phases": [
+    {
+      "id": "inventory",
+      "letter": "A",
+      "name": "Inventory",
+      "purpose": "Collect existing assets, accounts and lists; verify product readiness; audit the landing-page conversion path.",
+      "exitCriterion": "A human can list every asset, every authorised account and every live listing from the registry alone."
+    },
+    {
+      "id": "high-fit-directories",
+      "letter": "B",
+      "name": "High-fit directories",
+      "purpose": "Eligible browser-game and indie-product listings, each with its own description and assets.",
+      "exitCriterion": "A listing is live, or rejected with a recorded reason, and the public URL is in the journal."
+    },
+    {
+      "id": "game-portals",
+      "letter": "B",
+      "name": "Game portals",
+      "purpose": "Hosted-build portals, tracked separately because they need a playable artifact Schema does not have. Researched now so that decision is made once, with evidence.",
+      "exitCriterion": "Every portal has a verified verdict, so no time is spent on it again before Campaign 3 exists."
+    },
+    {
+      "id": "community-feedback",
+      "letter": "C",
+      "name": "Community feedback",
+      "purpose": "Localised material and genuine discussions, prioritising feedback and participation over link volume. Requires approval before anything is posted.",
+      "exitCriterion": "Replies answered within a day, and each thread produces at least one actionable product note."
+    },
+    {
+      "id": "civic-activation",
+      "letter": "D",
+      "name": "Civic activation",
+      "purpose": "Montpellier and other legitimately active Zones; aligned organisations and local communities; collaborative rather than purely promotional outreach.",
+      "exitCriterion": "One group with five real citizens in one Zone, and one organisation that agreed to a specific collaboration."
+    },
+    {
+      "id": "local-fr",
+      "letter": "D",
+      "name": "Local French channels",
+      "purpose": "French-language local media, groups and newsletters where a city-specific invitation is truthful.",
+      "exitCriterion": "A channel publishes the invitation with its own ref, and the ref is readable in the funnel."
+    },
+    {
+      "id": "organizer-messages",
+      "letter": "D",
+      "name": "Organiser messages",
+      "purpose": "Private first messages to the people who run groups in Montpellier, asking permission before a group post. A human sends every one.",
+      "exitCriterion": "Every message has a group, a reason, a key label and an outcome recorded."
+    },
+    {
+      "id": "product-launch",
+      "letter": "E",
+      "name": "Product launch",
+      "purpose": "Product Hunt and Show HN prepared independently, never mechanically cross-posted. Both are manual, dated, and conditional on something a stranger can try.",
+      "exitCriterion": "The artefact the post points at works anonymously on the day, and a human is present to answer for eight hours."
+    },
+    {
+      "id": "creative-distribution",
+      "letter": "F",
+      "name": "Creative distribution",
+      "purpose": "Execute the strongest validated campaigns and publish their artefacts through authorised channels.",
+      "exitCriterion": "One campaign artefact has a measurable conversion event recorded against its ref."
+    },
+    {
+      "id": "editorial-outreach",
+      "letter": "F",
+      "name": "Editorial outreach",
+      "purpose": "Press and newsletter pitches, each written for that outlet's actual coverage.",
+      "exitCriterion": "Each pitch is individually written and its outcome recorded; no bulk send, ever."
+    },
+    {
+      "id": "civic-relationships",
+      "letter": "D",
+      "name": "Civic relationships",
+      "purpose": "Civic-tech networks as relationship and research channels, never as advertising directories.",
+      "exitCriterion": "A real conversation with a real route (project board, call for proposals), or an honest no recorded."
+    },
+    {
+      "id": "learning",
+      "letter": "G",
+      "name": "Learning",
+      "purpose": "Review results, revisit qualified opportunities and refine messaging. A channel earns more posts only if it produced approved proofs.",
+      "exitCriterion": "The measurement report names each channel's approved-proof count, or says it is not computable and why."
+    }
+  ]
+}

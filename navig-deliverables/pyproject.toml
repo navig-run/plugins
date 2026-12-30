@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-deliverables"
+version = "0.1.1"
+description = "navig deliverable -- turn one ReportSpec into a .docx, .xlsx or .pptx that opens cleanly in Word, Excel or PowerPoint. The operator already reads every source; this is the final mile that hands back a file instead of prose."
+keywords = ["navig", "cli", "plugin", "deliverables", "docx", "pptx", "xlsx", "report", "deck"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+]
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "navig" }]
+# typer + rich for the CLI, navig-sdk for the shared console/host contract when navig is
+# installed. The RENDERERS are deliberately dependency-free at import time: python-docx,
+# python-pptx and XlsxWriter are OPTIONAL extras, imported lazily, so a bare install still
+# answers `navig deliverable doctor` and says exactly what to install.
+dependencies = ["navig-sdk>=2.10.0", "typer>=0.9", "rich>=13.7.0"]
+
+[project.optional-dependencies]
+docx = ["python-docx>=1.1.0"]
+pptx = ["python-pptx>=0.6.23"]
+xlsx = ["XlsxWriter>=3.2"]
+charts = ["Pillow>=10.0.0"]
+all = ["python-docx>=1.1.0", "python-pptx>=0.6.23", "XlsxWriter>=3.2", "Pillow>=10.0.0"]
+
+[project.scripts]
+navig-deliverable = "navig_deliverables.commands.deliverable:main"
+# The publish guard requires a standalone package to expose `navig-<package-name>`, i.e.
+# `navig-deliverables` (plural). Same entry point under both spellings: the singular is the
+# verb (`navig deliverable`), the plural is the package identity PyPI and the guard expect.
+navig-deliverables = "navig_deliverables.commands.deliverable:main"
+
+# `navig deliverable` -- NAVIG's CLI mounts every `navig.commands` entry point as a verb.
+[project.entry-points."navig.commands"]
+deliverable = "navig_deliverables.commands.deliverable:app"
+
+# register(): the free `deliverables` module definition.
+[project.entry-points."navig.plugins"]
+deliverables = "navig_deliverables.plugin"
+
+[tool.setuptools.packages.find]
+include = ["navig_deliverables*"]
+
+[tool.pytest.ini_options]
+# Registered here so the suite can also run from this directory alone (no core/pytest.ini).
+markers = ["unit: fast, no network, no external services"]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+navig_deliverables = ["templates/*/*.json", "examples/*.json"]
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.navig]
+mode = "standalone"

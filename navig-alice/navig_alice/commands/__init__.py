@@ -1,0 +1,1 @@
+"""navig-alice command package."""

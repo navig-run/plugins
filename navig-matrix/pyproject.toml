@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-matrix"
+version = "0.1.2"
+description = "Matrix messaging surface for navig — rooms, invites, tokens, admin and the inbox bridge, as its own plugin."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "matrix", "messaging", "rooms", "plugin"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications :: Chat",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# extension: it drives navig's own comms layer (`navig.comms.matrix`,
+# `navig.comms.matrix_features`) and navig's console/paths helpers, so it declares navig —
+# it is a `navig matrix` add-on, not something that runs on its own.
+dependencies = ["navig>=3.25.0", "typer>=0.14.0", "rich>=13.7.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+
+# Discovered by navig.core.plugins.load_entry_point_plugins() at gateway boot; register()
+# adds the free "matrix" module so the Store / deck / os surfaces can show it.
+[project.entry-points."navig.plugins"]
+matrix = "navig_matrix.plugin"
+
+[tool.setuptools.packages.find]
+include = ["navig_matrix*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.navig]
+# A `navig matrix` add-on: it declares navig and does not run on its own.
+mode = "extension"

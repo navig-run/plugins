@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-glass"
+version = "0.1.0"
+description = "NAVIG Glass integration: discover the standalone viewer, open files through NAVIG, keep Glass fully usable without it."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "glass", "viewer", "standalone", "integration", "plugin"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# The NAVIG side of a standalone product: this plugin wraps discovery and
+# launch only — the viewer itself (apps/glass) never depends on navig, never
+# opens a socket, and holds no NAVIG secret. Keep imports lazy: `navig help`
+# must stay on its fast path.
+dependencies = [
+  "navig>=3.33.0",  # first published core verified to carry every name it imports
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+# Discovered by navig.core.plugins.load_entry_point_plugins() at gateway boot;
+# register() adds the free "glass" module + the deck open/status routes.
+[project.entry-points."navig.plugins"]
+glass = "navig_glass.plugin"
+
+# Discovered by navig.cli.registration._entry_point_commands() — the CLI seam.
+[project.entry-points."navig.commands"]
+glass = "navig_glass.commands:glass_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_glass*"]
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.navig]
+# extension: lives inside navig (discovery + launch shim around an EXTERNAL
+# product); the product itself is standalone — see apps/glass.
+mode = "extension"

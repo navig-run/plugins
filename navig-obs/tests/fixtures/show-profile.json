@@ -1,0 +1,81 @@
+{
+  "profileVersion": 1,
+  "name": "Night Desk",
+  "cueInput": "Desk · Cue",
+  "events": {
+    "toast": "desk-toast", "character": "host", "feed": "hostFeed",
+    "captions": "desk-captions", "tally": "desk-tally", "qr": "desk-qr", "fx": "desk-fx"
+  },
+  "feeds": {
+    "deploys": "https://deploys.test/patches",
+    "events": "https://events.test/events",
+    "eventFields": {"place": ["venue.name", "venue.slug"], "person": ["payload.guestName"]},
+    "placeUpper": true
+  },
+  "character": {
+    "modes": ["calm", "chaos", "relay"],
+    "kicker": {"en": "NIGHT DESK", "fr": "BUREAU DE NUIT", "ru": "НОЧНОЙ ДЕСК"},
+    "style": {"en": "A calm late-night host, a little wry."},
+    "momentKinds": ["celebrate", "lag", "encore"],
+    "clipSeconds": {"encore": 11}
+  },
+  "voices": {"en": {"provider": "mimo", "voice": "Dean"}},
+  "lines": {
+    "templates": {
+      "deploy": {"en": "Night Desk deployed.", "fr": "Night Desk est déployé.", "ru": "Night Desk обновлён."},
+      "open": {"en": "The desk is open."}
+    },
+    "templateTones": {"deploy": "deploy", "open": "guest"},
+    "events": {
+      "venue_opened": {"en": "{place} has opened.", "fr": "{place} a ouvert.", "ru": "{place} открылся."},
+      "show_live": {"en": "The show is live.", "fr": "L'émission est en direct.", "ru": "Эфир начался."},
+      "guest_arrived": {"en": "A guest arrived in {place}.", "fr": "Un invité est arrivé à {place}.", "ru": "В {place} прибыл гость."}
+    },
+    "eventsNamed": {
+      "guest_arrived": {"en": "{person} arrived in {place}.", "fr": "{person} est arrivé à {place}.", "ru": "{person} — теперь в {place}."}
+    },
+    "voiceSample": {"en": "Night Desk, testing the voice.", "fr": "Bureau de nuit, essai de voix.", "ru": "Ночной деск, проверка голоса."}
+  },
+  "deploy": {
+    "kicker": "NIGHT DESK {version}",
+    "headline": {"en": "Night Desk updated. {headline}."},
+    "layers": {"en": "Night Desk touched {layers}{more}.", "fr": "Night Desk a touché {layers}{more}."},
+    "layerNames": {
+      "lobby": {"en": "the lobby", "fr": "le hall"},
+      "bar": {"en": "the bar", "fr": "le bar"},
+      "stage": {"en": "the stage", "fr": "la scène"}
+    },
+    "maxLayers": 2
+  },
+  "tones": {"venue_opened": "live", "show_live": "live", "guest_arrived": "guest"},
+  "scenes": {
+    "brb": "Desk BRB", "signalLost": "Desk Static", "openingTitle": "Desk Title",
+    "openingFallback": "Desk Main", "outro": "Desk Goodnight", "neverLeave": ["Desk Panic"]
+  },
+  "studio": {
+    "mapSource": "Desk · Map", "fxInput": "Desk · FX", "fxDir": "night-desk/fx",
+    "layers": {"hud": {"names": ["Desk · Music"]}, "bg": {"prefix": "Desk · Texture"}, "cast": {"names": ["Host"]}}
+  },
+  "camera": {"gradeFilter": "Desk grade", "sharpenFilter": "Desk sharpen"},
+  "air": {
+    "api": "https://api.example.test",
+    "switchPath": "/api/air", "leasePath": "/api/air/lease", "stagePath": "/api/air/stage",
+    "vault": {"token": "night-desk/token", "ingest": "night-desk/ingest"}
+  },
+  "doors": {"home": {"url": "https://example.test", "label": "SCAN // THE DESK", "code": "EXAMPLE.TEST"}},
+  "captions": {"title": "NIGHT DESK", "fixes": [{"pattern": "\\bnight dusk\\b", "replace": "Night Desk", "ignoreCase": true}]},
+  "remote": {"pages": {"home": "https://example.test", "desk": "https://example.test/desk"},
+             "replies": {"said": {"en": "The host said it."}}},
+  "actions": {
+    "deal": {
+      "help": "Deal a special in one venue.",
+      "arg": "venue",
+      "method": "POST",
+      "base": "https://api.example.test",
+      "path": "/api/deal",
+      "body": {"slug": "{arg}"},
+      "auth": {"vault": "example_session", "env": "EXAMPLE_SESSION"},
+      "refusals": {"field": "refused", "messages": {"busy": "a special is already running"}}
+    }
+  }
+}

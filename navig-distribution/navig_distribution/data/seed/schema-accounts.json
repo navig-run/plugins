@@ -1,0 +1,32 @@
+{
+  "$comment": "The identities that may publish, as a human would recognise them. No tokens, no cookies, no contact details: credentials live in NAVIG's vault and never in this repository. An identity that is not listed here cannot be used, and the gate refuses an unauthorised one.",
+  "identities": [
+    {
+      "id": "world-schema",
+      "label": "Schema (the world's own channel)",
+      "kind": "world",
+      "authorized": true,
+      "note": "Speaks as the world: no first person, no disclosure needed. Directory listings name the developer as Schema."
+    },
+    {
+      "id": "maker-founder",
+      "label": "The founder's own personal account",
+      "kind": "maker",
+      "authorized": true,
+      "note": "For everything that says 'I am building this'. Always carries a one-line disclosure in the first comment. Never a brand page."
+    },
+    {
+      "id": "architect-void",
+      "label": "The Architect, signing as a citizen holding a key",
+      "kind": "person",
+      "authorized": true,
+      "note": "Owner decision 2026-10-04: organizer messages are written as a citizen of the world holding a key for his city, signed with a first name and a persona. Every line true; if asked who made it, say so."
+    }
+  ],
+  "unavailable": [
+    {
+      "id": "citizen-pioneer",
+      "reason": "A real Pioneer's own account. Not available to the agent: a citizen posts in their own voice or not at all."
+    }
+  ]
+}

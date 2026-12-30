@@ -1,0 +1,25 @@
+{
+  // NAVIG mailroom — you own this deployment: your Cloudflare account, your domain,
+  // your mailbox. Nothing here is tied to NAVIG's account, and no id is generated for you
+  // until `navig mailroom deploy` runs, which fills __…__ placeholders and creates the
+  // resources the chosen flags ask for.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "__WORKER_NAME__",
+  "main": "src/index.js",
+  "compatibility_date": "2025-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "WORKER_LABEL": "NAVIG mailroom",
+    "DOMAIN": "__DOMAIN__",
+    // Where every routed message is forwarded. Change it per deployment.
+    "FORWARD_TO": "__FORWARD_TO__",
+    "DEFAULT_FROM": "__DEFAULT_FROM__",
+    "DEFAULT_FROM_NAME": "__DEFAULT_FROM_NAME__",
+    // Aliases that also buzz Telegram; every routed alias is forwarded regardless.
+    "NOTIFY_ALIASES": "__NOTIFY_ALIASES__"
+  },
+  // Secrets: `navig mailroom secrets` (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, READ_TOKEN).
+  // Optional: bind a KV namespace named EVENTS to keep the last 200 message records.
+  "send_email": [{ "name": "EMAIL" }]
+}

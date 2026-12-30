@@ -1,0 +1,116 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-leaks"
+version = "0.3.0"
+description = "NAVIG LEAKS — encrypted, offline-first breach intelligence: stream-import large local breach corpora into a SQLCipher container, index identities/domains/credential exposure with keyed fingerprints, and produce redacted exposure intelligence. Wired into `navig leaks`. A first-party navig plugin."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = [
+  "navig", "cli", "agent", "plugin", "leaks", "breach", "exposure",
+  "security", "sqlcipher", "combolist", "stealer-log",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+
+# Runs WITHOUT navig: every core touch is routed through navig-sdk (navig's own
+# implementation when navig is installed, a faithful standalone copy when it is not).
+# sqlcipher3 ships a cp310-cp313 wheel on Windows/Linux/macOS — it bundles SQLCipher
+# itself, so no system libsqlcipher and no compiler are required.
+dependencies = [
+  "navig-sdk>=2.7.0",
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+  "sqlcipher3>=0.6.4",
+  "zstandard>=0.22.0",
+  "charset-normalizer>=3.3.0",
+  "argon2-cffi>=23.1.0",
+]
+
+[project.optional-dependencies]
+# Archive adapters that are not worth a mandatory install. ZIP/TAR.GZ work with stdlib.
+archives = ["py7zr>=0.22.0", "rarfile>=4.2"]
+keyring = ["keyring>=24.0"]
+
+# Its own command: the same app navig mounts as `navig leaks`.
+[project.scripts]
+navig-leaks = "navig_leaks.cli:main"
+
+# Discovered by navig.core.plugins.load_entry_point_plugins() at gateway boot.
+[project.entry-points."navig.plugins"]
+leaks = "navig_leaks.plugin"
+
+# Discovered by navig.cli.registration._entry_point_commands() — the CLI seam.
+# `leaks` is free (no core command claims it). `credsearch` is the legacy name:
+# it is NOT registered in core's _EXTERNAL_CMD_MAP, and this entry point carries a
+# deprecation notice then forwards to the same app, so an operator who still types
+# the old name is never dropped on "No such command".
+[project.entry-points."navig.commands"]
+leaks = "navig_leaks.commands.leaks:leaks_app"
+credsearch = "navig_leaks.commands.leaks:credsearch_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_leaks*"]
+
+[tool.setuptools.package-data]
+navig_leaks = ["docs/*.md"]
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.navig]
+# Runs on its own (`navig-leaks`, no navig needed) AND as `navig leaks` inside navig.
+# Checked against the package by scripts/check_plugins_publishable.py.
+mode = "standalone"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+# `-p no:xonsh` is why this does not hang: xonsh is installed and pytest auto-loads its
+# plugin, whose prompt_toolkit init queries the Windows console (~150 s cold) and raises
+# outright with no console attached. Same rule as core/pytest.ini.
+addopts = "-q --strict-markers -p no:xonsh"
+markers = [
+  "slow: benchmarks and multi-million-row runs",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# Same rule set as core/pyproject.toml so a plugin cannot hide what the repo gate sees.
+select = ["E", "F", "I", "B", "UP", "S", "C4", "SIM", "W605"]
+ignore = [
+  "E501", "E402", "E712", "E731", "E741",
+  # Best-effort paths, each one deliberate: a keyring backend that is absent, a chmod
+  # that Windows does not have, a checkpoint on close after the caller's own failure.
+  # The alternative is crashing a command for a cosmetic failure. Substantive failures
+  # (wrong key, failed integrity, failed write) raise.
+  "S110", "SIM105",
+  # Every dynamic SQL fragment is built from a closed set of column names and operators
+  # defined in this repo; every VALUE is a bound parameter. tests/test_query.py proves
+  # it by feeding injection strings and asserting they land in params, not in the SQL.
+  "S608",
+  # The only "passwords" in this package are enum labels ("plaintext") and config keys.
+  "S105",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101", "S105", "S106", "S107", "F841"]

@@ -1,0 +1,12 @@
+{
+  "title": "Brief du matin — {date}",
+  "intro": "Sujets : {count}. Chaque partie indique qui a répondu et liste ses sources.",
+  "research": "Recherche approfondie",
+  "search": "Recherche",
+  "google": "Recherche Google (Gemini)",
+  "web": "Recherche web + résumé par l'IA",
+  "web_results": "Résultats de recherche web (sans résumé par l'IA)",
+  "sources": "Sources",
+  "no_answer": "(pas de réponse)",
+  "failed": "(échec : {reasons})"
+}

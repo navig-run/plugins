@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-display"
+version = "0.1.0"
+description = "Monitor brightness for navig — dim, brighten, set and restore physical display backlights over DDC/CI (Windows)."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "display", "monitor", "brightness", "dim", "ddc", "windows", "plugin"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Desktop Environment",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# extension: it is the `navig display` verb plus a chat/skill surface for a running
+# navig, so it declares navig rather than running on its own.
+#
+# Floor = first published core that ships everything the CLI and the skill import.
+# The deterministic chat seam (`telegram:message`) is DETECTED at boot, so an older
+# core still gets the skill route instead of a hook that never fires.
+dependencies = ["navig>=3.27.7", "typer>=0.14.0", "rich>=13.7.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+
+# Discovered by navig.core.plugins.load_entry_point_plugins() at gateway boot;
+# register() adds the FREE, toggleable "display" module and the chat seams.
+[project.entry-points."navig.plugins"]
+display = "navig_display.plugin"
+
+# Discovered by navig.cli.registration._entry_point_commands() — the CLI seam.
+# One verb: `navig display list|set|dim|bright|restore`.
+[project.entry-points."navig.commands"]
+display = "navig_display.commands.display:display_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_display*"]
+
+[tool.setuptools.package-data]
+# Ship the capability skill (auto-discovered by the agent) and the pack data.
+navig_display = ["skills/**/*.md"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.navig]
+# A `navig display` add-on: it declares navig and does not run on its own.
+mode = "extension"

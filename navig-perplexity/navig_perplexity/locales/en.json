@@ -1,0 +1,12 @@
+{
+  "title": "Morning brief — {date}",
+  "intro": "{count} topic(s). Each section names who answered it and lists its sources.",
+  "research": "Deep Research",
+  "search": "Search",
+  "google": "Google Search (Gemini)",
+  "web": "Web search + AI summary",
+  "web_results": "Web search results (no AI summary)",
+  "sources": "Sources",
+  "no_answer": "(no answer)",
+  "failed": "(failed: {reasons})"
+}

@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-exif"
+version = "0.2.0"
+description = "NAVIG Exif — view, edit, copy, export and erase photo/document metadata before sharing. Exif Pilot + ExifEraser, clean-room in one CLI. Local-only; uses ExifTool when present, a pure-Python fallback otherwise. Installs without navig; also wired into `navig exif`."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "exif", "metadata", "privacy", "gps", "scrub", "share-safe", "exiftool"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Security",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# Standalone-first: `pip install navig-exif` works alone. It does NOT depend on
+# navig (core installs the plugin, not the reverse). ExifTool is an OPTIONAL
+# external binary (Artistic/GPL) — shell out, never link or bundle. Pillow/pypdf
+# are the pure-Python fallback for the common share-safety cases.
+dependencies = [
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+  "Pillow>=10.0.0",
+  "pypdf>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+
+[project.scripts]
+navig-exif = "navig_exif.cli:main"
+
+[project.entry-points."navig.plugins"]
+exif = "navig_exif.plugin"
+
+[project.entry-points."navig.commands"]
+exif = "navig_exif.commands.exif:exif_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_exif*"]
+
+[tool.setuptools.package-data]
+navig_exif = ["skills/**/*.md"]
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.navig]
+# Runs on its own (own `navig-exif` command, no navig needed) AND as a navig plugin.
+mode = "standalone"

@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-debrief"
+version = "0.2.0"
+description = "Visual presentation of a work session: a slide deck from transcript facts (navig debrief), plus the full HTML report and PNG exports."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "cli", "agent", "session", "debrief", "presentation", "slides", "report", "visualization", "html", "plugin"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Utilities",
+  "Topic :: Documentation",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# Standalone by construction: session parsing, the renderer and the headless
+# screenshot driver are stdlib + typer/rich/zstandard. No navig import, so the
+# package also runs as `navig-debrief` without navig installed.
+dependencies = [
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+  "zstandard>=0.22.0",
+]
+
+[project.scripts]
+navig-debrief = "navig_debrief.cli:main"
+
+# Discovered by navig's plugin host at boot (module registry + agent tools).
+[project.entry-points."navig.plugins"]
+debrief = "navig_debrief.plugin"
+
+# Discovered by navig.cli.registration — the `navig debrief` verb.
+[project.entry-points."navig.commands"]
+debrief = "navig_debrief.commands.debrief:debrief_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_debrief*"]
+
+[tool.setuptools.package-data]
+navig_debrief = ["assets/*", "skills/**/*.md", "prompts/*.md"]
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.navig]
+# Runs on its own (`navig-debrief`, no navig needed) AND as `navig debrief` inside navig.
+# Checked against the package by scripts/check_plugins_publishable.py.
+mode = "standalone"

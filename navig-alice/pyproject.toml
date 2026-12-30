@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-alice"
+version = "0.1.0"
+description = "A Yandex Dialog (навык Алисы) webhook for NAVIG, plus Yandex Station and smart-home control through api.iot.yandex.net."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "cli", "plugin", "alice", "yandex", "dialogs", "smart-home", "iot", "yandex-station"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+  "navig-sdk>=2.15.0",
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+]
+
+[project.scripts]
+navig-alice = "navig_alice.cli:main"
+
+[project.entry-points."navig.commands"]
+alice = "navig_alice.commands.alice:app"
+
+[project.entry-points."navig.plugins"]
+alice = "navig_alice.plugin"
+
+[tool.setuptools.packages.find]
+include = ["navig_alice*"]
+
+[tool.navig]
+# Runs on its own (`navig-alice`, no navig needed) AND as `navig alice` inside navig.
+# It talks to the rest of NAVIG through the `navig` CLI, never by importing navig.
+mode = "standalone"
+
+[project.urls]
+Homepage = "https://navig.run"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

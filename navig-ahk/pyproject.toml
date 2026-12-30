@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-ahk"
+version = "0.1.4"
+description = "AutoHotkey v2 automation for navig — click, type, open, windows and AI-written scripts, as its own plugin."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "autohotkey", "ahk", "automation", "windows", "plugin"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Desktop Environment",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# extension: it drives navig's own AHK adapter and window manager, so it declares navig —
+# it is a `navig ahk` add-on, not something that runs on its own.
+#
+# Floor = first published core that ships what this imports. `navig_ahk.commands.ahk`
+# calls `navig.platform.paths.resolve_user_path`, added 2026-09-12 (#1379) — eight days
+# AFTER 3.25.0 (published 2026-09-04), and there was no release between 3.25.0 and
+# 3.26.0. So 3.25.0 does not contain it: installing this against a 3.25.x core satisfied
+# the old floor and then raised ImportError at first use. Verified by
+# `scripts/check_plugin_core_floor.py`, which inspects the published 3.26.0 wheel.
+dependencies = ["navig>=3.26.0", "typer>=0.14.0", "rich>=13.7.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+
+# Discovered by navig.core.plugins.load_entry_point_plugins() at gateway boot; register()
+# adds the free "ahk" module so the Store / deck / os surfaces can show it.
+[project.entry-points."navig.plugins"]
+ahk = "navig_ahk.plugin"
+
+[tool.setuptools.packages.find]
+include = ["navig_ahk*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.navig]
+# A `navig ahk` add-on: it declares navig and does not run on its own.
+mode = "extension"

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-tv"
+version = "0.2.0"
+description = "Full control of a Fire TV or Android TV over ADB — power, d-pad, media keys, app launch, text entry, volume and screenshots, no vendor cloud."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "cli", "plugin", "fire-tv", "android-tv", "adb", "remote", "smart-home"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+  "navig-sdk>=2.15.0",
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+]
+
+[project.scripts]
+navig-tv = "navig_tv.cli:main"
+
+[project.entry-points."navig.commands"]
+tv = "navig_tv.commands.tv:app"
+
+[project.entry-points."navig.plugins"]
+tv = "navig_tv.plugin"
+
+[tool.setuptools.packages.find]
+include = ["navig_tv*"]
+
+[tool.navig]
+mode = "standalone"
+
+[project.urls]
+Homepage = "https://navig.run"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://navig.run/plugins/navig-youtube-music/capability.schema.json",
+  "title": "navig application capability descriptor",
+  "description": "One semantic action, transport-agnostic, with live status and contract references.",
+  "type": "object",
+  "required": ["id", "label", "description", "transports", "side_effect", "permissions",
+               "confirmation_required", "event_types", "input_schema", "output_schema",
+               "status", "support", "evidence", "limitations"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string"},
+    "label": {"type": "string"},
+    "description": {"type": "string"},
+    "transports": {"type": "array", "items": {"type": "string"}},
+    "side_effect": {"type": "string", "enum": ["read", "reversible", "destructive", "external"]},
+    "permissions": {"type": "array", "items": {"type": "string"}},
+    "confirmation_required": {"type": "boolean"},
+    "event_types": {"type": "array", "items": {"type": "string"}},
+    "input_schema": {"type": "string"},
+    "output_schema": {"type": "string"},
+    "status": {
+      "type": "string",
+      "enum": ["available", "degraded", "unsupported", "authentication_required", "offline",
+               "permission_denied"]
+    },
+    "support": {"type": "string", "enum": ["verified", "derived", "partial", "unsupported"]},
+    "evidence": {"type": "string"},
+    "limitations": {"type": "string"}
+  }
+}

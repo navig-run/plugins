@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-companion"
+version = "0.2.1"
+description = "NAVIG's voice companion — speak, brief, think, quiz, music. A first-party navig plugin (free)."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "cli", "agent", "voice", "tts", "quiz", "companion", "skills"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# Extension: this plugin is a `navig companion` add-on and imports navig.* directly.
+dependencies = ["navig>=3.37.0", "typer>=0.14.0", "rich>=13.7.0", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+# Speech in/out comes from the audio plugin; music control from YouTube Music.
+voice = ["navig-audio>=0.6"]
+music = ["navig-youtube-music"]
+
+[project.entry-points."navig.plugins"]
+companion = "navig_companion.plugin"
+
+[project.entry-points."navig.commands"]
+companion = "navig_companion.commands.companion:companion_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_companion*"]
+
+[tool.setuptools.package-data]
+navig_companion = ["skills/*/SKILL.md"]
+
+[tool.navig]
+mode = "extension"
+

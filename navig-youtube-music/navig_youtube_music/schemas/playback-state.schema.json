@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://navig.run/plugins/navig-youtube-music/playback-state.schema.json",
+  "title": "navig music playback state",
+  "type": "object",
+  "required": ["track_id", "playing", "progress_seconds", "duration_seconds", "percentage",
+               "liked", "disliked", "loop", "accent", "event_type", "started_at",
+               "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "track_id": {"type": "string"},
+    "playing": {"type": "boolean"},
+    "progress_seconds": {"type": "number", "minimum": 0},
+    "duration_seconds": {"type": "number", "minimum": 0},
+    "percentage": {"type": "number", "minimum": 0, "maximum": 100},
+    "liked": {"type": "boolean"},
+    "disliked": {"type": "boolean"},
+    "loop": {"type": "boolean"},
+    "accent": {"type": "string", "pattern": "^$|^#[0-9a-fA-F]{3,8}$"},
+    "event_type": {"type": "string"},
+    "started_at": {"type": "number", "minimum": 0},
+    "provenance": {"type": "string"}
+  }
+}

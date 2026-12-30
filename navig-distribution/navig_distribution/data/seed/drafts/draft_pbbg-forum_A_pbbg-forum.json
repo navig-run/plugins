@@ -1,0 +1,16 @@
+{
+  "id": "draft_pbbg-forum_A_pbbg-forum",
+  "channelId": "pbbg-forum",
+  "destination": "https://discourse.pbbg.com/c/games/12",
+  "identityId": "world-schema",
+  "campaignId": "high-fit-directories",
+  "narrative": "A",
+  "language": "en",
+  "title": "268 Zones were named. Most are still dark.",
+  "body": "There is a world called Schema, drawn over the map you already live on. A country is a Cluster. A city is a Zone, and the label is always Zone. The whole of it is the Grid.\n\n268 Zones were named at the beginning and left unclaimed under one rule, written once and never changed: five forged Passports.\n\nWhen the fifth Passport is forged in a Zone, its five ignite the signal, the Zone wakes, and the Grid writes down its First Light. Until then the map shows only what it shows, which is mostly dark. On the Dark Grid you can see that something is there. Never who.\n\nI hold a key to one of those doors. It is not mine to post in a thread, and no public door exists yet, so I will not paste a link and pretend it does. This is not an announcement. It is narrower than that.\n\nWhat I am uncertain about is the dealing. Each night, while a Zone sleeps, a face-down deck is dealt. Some nights one card does not follow the rules. My worry is that a nightly hand turns, quietly, into a tax: something you owe rather than something you are drawn back to. If you have built or lived in a persistent world with dailies, I would like to hear which side of that line yours fell on, and what you did about it.\n\nAsk about the world and I will answer what I can. Some of it is not mine to explain. Some of it nobody knows, including how the recovered map got its red mark.\n\nNobody walks into a city twice for the first time.",
+  "canonicalUrl": "https://schema.cx/?ref=pbbg-forum&utm_source=pbbg-forum&utm_medium=forum&utm_campaign=community-feedback",
+  "assets": [],
+  "contentVersion": 1,
+  "createdAt": "2026-10-18T20:53:33.772Z",
+  "contentHash": "b1dbdbb0dd52c35a49afedb80e3095710c90fa0d86905dd4c0469fe11e2b355d"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://navig.run/plugins/navig-youtube-music/track.schema.json",
+  "title": "navig music typed track",
+  "type": "object",
+  "required": ["id", "title", "artists", "album", "duration_seconds", "thumbnail_url", "url",
+               "video_type", "liked", "disliked", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "description": "YouTube video id (11 chars) — the durable identity."},
+    "title": {"type": "string"},
+    "artists": {"type": "array", "items": {"type": "string"}},
+    "album": {"type": "string"},
+    "duration_seconds": {"type": ["integer", "null"], "minimum": 0},
+    "thumbnail_url": {"type": "string"},
+    "url": {"type": "string", "description": "Canonical watch URL including the queue context."},
+    "video_type": {"type": "string"},
+    "liked": {"type": ["boolean", "null"]},
+    "disliked": {"type": ["boolean", "null"]},
+    "provenance": {"type": "string", "description": "Where the record was observed."}
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$comment": "Schema's publication policy. Everything not listed here is manual. autoAllowlist is EMPTY on purpose: no destination is pre-authorised for unattended publishing until the owner names it and the site states that automation is acceptable. Adding an entry here is an owner decision, recorded in git.",
+  "autoAllowlist": [],
+  "manualChannels": [
+    "hacker-news-show-hn",
+    "product-hunt",
+    "indie-hackers",
+    "reddit-pbbg",
+    "reddit-indiedev",
+    "reddit-civictech",
+    "reddit-internetisbeautiful",
+    "reddit-sideproject",
+    "reddit-indiegames",
+    "reddit-gamedevscreens",
+    "reddit-gamedev",
+    "reddit-webgames",
+    "reddit-playmygame",
+    "reddit-selfhosted",
+    "reddit-urbanplanning",
+    "reddit-solarpunk",
+    "reddit-incremental-games",
+    "reddit-arg",
+    "reddit-opensource"
+  ],
+  "neverPublish": [],
+  "maxRiskForAuto": "low",
+  "notes": [
+    "MANUAL is mandatory for Hacker News (automated posting prohibited), Product Hunt (company accounts prohibited, vote solicitation prohibited), every Reddit community (rules read individually; several prohibit project showcasing outright), and any site whose automation stance is unknown.",
+    "MANUAL is also mandatory for any site forbidding automation, any human-verification challenge, any legal agreement, any subscription or payment, and any sensitive civic or institutional communication.",
+    "APPROVAL_REQUIRED is reserved for a site that explicitly permits automated submission and whose content is conversational: the agent may fill the form, a human approves the exact bytes, then the run may submit.",
+    "AUTO requires an entry in autoAllowlist, a VERIFIED low-risk channel, free cost, no contractual terms, and the owner's committed change to this file.",
+    "A public form is not permission for a bot. automationPolicy stays 'unknown' unless the site states a policy, and 'unknown' resolves to MANUAL."
+  ]
+}

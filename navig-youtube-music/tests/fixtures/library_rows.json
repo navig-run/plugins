@@ -1,0 +1,20 @@
+{
+  "url": "https://music.youtube.com/library/playlists",
+  "title": "Library - YouTube Music",
+  "count": 4,
+  "rows": [
+    {"index": 0, "title": "New playlist", "href": "#", "videoId": null, "browseId": null,
+     "pageType": null, "playlistId": null, "columns": [], "fixed": [], "subtitle_text": ""},
+    {"index": 1, "title": "Liked Music", "href": "playlist?list=LM", "videoId": null,
+     "browseId": "VLLM", "pageType": "MUSIC_PAGE_TYPE_PLAYLIST", "playlistId": null,
+     "columns": [], "fixed": [], "subtitle_text": "Auto playlist"},
+    {"index": 2, "title": "Ambience", "href": "playlist?list=PLa4PpHGkgaKHB_BM3y5f1EVbDM4l7KhIv",
+     "videoId": null, "browseId": "VLPLa4PpHGkgaKHB_BM3y5f1EVbDM4l7KhIv",
+     "pageType": "MUSIC_PAGE_TYPE_PLAYLIST", "playlistId": null, "columns": [], "fixed": [],
+     "subtitle_text": "You"},
+    {"index": 3, "title": "Beats", "href": "playlist?list=PLa4PpHGkgaKEK9mT568QuzehoTmv3NQVd",
+     "videoId": null, "browseId": "VLPLa4PpHGkgaKEK9mT568QuzehoTmv3NQVd",
+     "pageType": "MUSIC_PAGE_TYPE_PLAYLIST", "playlistId": null, "columns": [], "fixed": [],
+     "subtitle_text": "You"}
+  ]
+}

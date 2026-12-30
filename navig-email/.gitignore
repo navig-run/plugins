@@ -1,0 +1,11 @@
+# build / packaging
+*.egg-info/
+dist/
+build/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+node_modules/
+.wrangler/
+.dev.vars

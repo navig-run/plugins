@@ -1,0 +1,17 @@
+{
+  "name": "navig-mailroom-worker",
+  "private": true,
+  "type": "module",
+  "description": "NAVIG mailroom edge Worker: receive, forward, record metadata, notify.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test"
+  },
+  "dependencies": {
+    "postal-mime": "^2.4.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

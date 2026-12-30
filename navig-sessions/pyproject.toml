@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-sessions"
+version = "0.2.0"
+description = "Read and finish the Claude Code sessions open in VS Code over CDP: one finishing prompt per idle session, working sessions never interrupted."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "cli", "plugin", "claude-code", "vscode", "cdp", "sessions", "agents"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+  "navig-sdk>=2.15.0",
+  "playwright>=1.40",
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+]
+
+[project.scripts]
+navig-sessions = "navig_sessions.cli:main"
+
+[project.entry-points."navig.commands"]
+sessions = "navig_sessions.commands.sessions:app"
+
+[project.entry-points."navig.plugins"]
+sessions = "navig_sessions.plugin"
+
+[tool.setuptools.packages.find]
+include = ["navig_sessions*"]
+
+[tool.navig]
+mode = "standalone"
+
+[project.urls]
+Homepage = "https://navig.run"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

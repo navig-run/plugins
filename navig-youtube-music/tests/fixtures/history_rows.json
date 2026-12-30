@@ -1,0 +1,13 @@
+{
+  "url": "https://music.youtube.com/history",
+  "title": "History - YouTube Music",
+  "rows": [
+    {"title": "DJ PoolBoi - I Know You Tried", "videoId": null,
+     "columns": ["DJ PoolBoi - I Know You Tried", "Adam BFD · 415K views", ""],
+     "href": "watch?v=mk6uD-Kiy3Q", "group": "Today"},
+    {"title": "Veridis Quo", "videoId": "qe8Q7mjxjig",
+     "columns": ["Veridis Quo", "Daft Punk"], "href": "watch?v=qe8Q7mjxjig", "group": "Today"},
+    {"title": "Ghosst(s)", "videoId": null,
+     "columns": ["Ghosst(s)", "Lorn", ""], "href": "watch?v=abcdEFGHijk", "group": "This week"}
+  ]
+}

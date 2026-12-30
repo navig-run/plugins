@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-perplexity"
+version = "0.11.3"
+description = "Delegate independent intellectual work — research, articles, marketing copy, naming, comparisons, critique, translation — to the Perplexity desktop app over CDP: routed model and reasoning, persistent conversations you can continue, structured results; runs on its own as `navig-perplexity`."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "cli", "agent", "plugin", "perplexity", "cdp", "research", "desktop"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# One job: speak to the Perplexity DESKTOP app over the Chrome DevTools Protocol.
+# No API key, no model bill — it types into the window the operator already pays for.
+dependencies = [
+  "navig-sdk>=2.15.0",
+  "playwright>=1.40",
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+]
+
+# Its own command: the same commands navig mounts on `navig perplexity`.
+[project.scripts]
+navig-perplexity = "navig_perplexity.cli:main"
+
+# Discovered by navig's plugin host (module registry: the app tile + surfaces).
+[project.entry-points."navig.plugins"]
+perplexity = "navig_perplexity.plugin"
+
+# Discovered by navig.cli.registration._entry_point_commands() — mounts `navig perplexity`.
+[project.entry-points."navig.commands"]
+perplexity = "navig_perplexity.commands.perplexity:app"
+
+[tool.setuptools.packages.find]
+include = ["navig_perplexity*"]
+
+[tool.setuptools.package-data]
+# Ship the capability skill (auto-discovered by the agent) in the wheel.
+navig_perplexity = ["skills/**/*.md", "locales/*.json"]
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.navig]
+# Runs on its own (its own `navig-perplexity` command, no navig needed) AND as a navig plugin.
+# Checked against the package by scripts/check_plugins_publishable.py.
+mode = "standalone"
+

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-signing"
+version = "0.1.0"
+description = "NAVIG signing — drive a project's Windows signing policy, verifier and release gate from NAVIG (read-only by default)."
+keywords = ["navig", "cli", "plugin", "windows", "signing", "authenticode", "codesign", "msix", "release"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Security",
+]
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "navig" }]
+# Standalone-first: this plugin shells out to the project's PowerShell signing scripts and
+# imports navig only lazily (hooks/routes), so `pip install navig-signing` works without the
+# full runtime. navig-sdk supplies the settings seam when NAVIG hosts it.
+dependencies = ["navig-sdk>=2.7.0", "typer>=0.9"]
+
+[project.scripts]
+navig-signing = "navig_signing:main"
+
+[project.entry-points."navig.commands"]
+signing = "navig_signing:app"
+
+[tool.navig]
+# Runs on its own (`navig-signing`, no navig needed) AND as `navig signing` inside navig.
+# Checked against the package by scripts/check_plugins_publishable.py.
+mode = "standalone"

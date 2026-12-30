@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://navig.run/plugins/navig-youtube-music/capabilities-document.schema.json",
+  "title": "navig music capabilities document",
+  "description": "The result of `navig music capabilities --json` (envelope.data).",
+  "type": "object",
+  "required": ["schema_version", "app", "plugin_version", "checked_at", "app_version",
+               "transports", "transport_selection", "capabilities", "summary",
+               "all_available", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "app": {"type": "string", "enum": ["youtube-music"]},
+    "plugin_version": {"type": "string"},
+    "checked_at": {"type": "string"},
+    "app_version": {"type": "string"},
+    "transports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "family", "label", "endpoint", "priority", "status", "verified",
+                     "evidence", "limitations"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "family": {"type": "string"},
+          "family_label": {"type": "string"},
+          "label": {"type": "string"},
+          "endpoint": {"type": "string"},
+          "priority": {"type": "integer"},
+          "status": {"type": "string"},
+          "verified": {"type": "boolean"},
+          "evidence": {"type": "string"},
+          "limitations": {"type": "string"}
+        }
+      }
+    },
+    "transport_selection": {
+      "type": "object",
+      "required": ["selected", "policy", "priority"],
+      "properties": {
+        "selected": {"type": "string"},
+        "policy": {"type": "string"},
+        "priority": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "capabilities": {"type": "array", "items": {"$ref": "capability.schema.json"}},
+    "summary": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "all_available": {"type": "boolean"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-tasks"
+version = "0.1.2"
+description = "navig-tasks: project-scoped tasks, triggers, actions and a Telegram review loop for NAVIG."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "tasks", "automations", "triggers", "review", "telegram"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# An extension: it uses core's SQLite store, module gate, card framework,
+# scheduler and platform paths. Every `navig` import is inside a function so the
+# CLI stays fast and a partial install degrades instead of crashing.
+dependencies = ["navig>=3.33.0", "typer>=0.14.0", "rich>=13.7.0"]
+
+[project.scripts]
+navig-tasks = "navig_tasks.cli:main"
+
+[project.entry-points."navig.plugins"]
+tasks = "navig_tasks.plugin"
+
+[project.entry-points."navig.commands"]
+tasks = "navig_tasks.commands.tasks:tasks_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_tasks*"]
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.navig]
+# Runs inside NAVIG only: the gateway, vault and scheduler are its substrate.
+mode = "extension"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

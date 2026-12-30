@@ -1,0 +1,27 @@
+# navig-audio enhancement preset — read-only. Edit it from NAVIG to save your own override.
+format_version: 1
+version: 1
+id: audio-enhance/radio-vocal
+name: Radio-Ready Vocal
+tool: audio.enhance
+layer: config
+category: Vocal chain
+description: 'A rap or spoken vocal ready for the mix: rumble cut, P/B pops softened, harsh S
+  sounds tamed, breaths turned down between phrases, gently compressed and levelled.'
+tags:
+- enhance
+- vocal
+- rap
+- speech
+params:
+  mode: studio
+  category: speech
+  highpass_hz: 90
+  deplosive: true
+  deess: light
+  breath_control: light
+  denoise: light
+  eq: 'off'  # a de-ess chain must not re-brighten what it just tamed
+  compress: moderate
+  target_lufs: -16
+  true_peak_db: -1

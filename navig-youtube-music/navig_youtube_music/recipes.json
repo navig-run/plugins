@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "recipes": {
+    "cheer_up": {
+      "label": "Cheer up",
+      "description": "Bright, familiar, high-valence music that lifts instead of dwelling.",
+      "energy": "high",
+      "seeds": [
+        "Daft Punk Get Lucky",
+        "Pharrell Williams Happy",
+        "Mark Ronson Uptown Funk",
+        "Earth, Wind & Fire September",
+        "Lizzo Good as Hell"
+      ],
+      "note": "deliberately avoids sad/ruminating lyrics when the operator asks to feel better"
+    },
+    "comfort": {
+      "label": "Comfort",
+      "description": "Gentle, warm and familiar; company for a rough day without forcing cheer.",
+      "energy": "low",
+      "seeds": [
+        "Norah Jones Come Away With Me",
+        "Bill Withers Lovely Day",
+        "Bon Iver Holocene",
+        "Daft Punk Something About Us",
+        "Khruangbin August 10"
+      ],
+      "note": "chosen for 'sad/tired' by default; pass --cheer to push uplifting instead"
+    },
+    "focus_deep": {
+      "label": "Deep focus",
+      "description": "Low-lyric, steady textures for concentrated work.",
+      "energy": "low-medium",
+      "seeds": [
+        "Brian Eno Ambient 1 Music for Airports",
+        "Hiroshi Yoshimura Green",
+        "lofi hip hop beats to relax study to",
+        "Bonobo Black Sands",
+        "Nils Frahm Says"
+      ]
+    },
+    "focus_creative": {
+      "label": "Cyberpunk focus",
+      "description": "Synthwave/darksynth/ambient for building in the dark — the operator's cyberpunk working mode.",
+      "energy": "medium",
+      "library_playlists": ["Ambience"],
+      "seeds": [
+        "CYBERPUNK 2077 ambient soundtrack",
+        "darksynth work mix",
+        "synthwave retrowave mix",
+        "Blade Runner 2049 soundtrack",
+        "Perturbator work mix"
+      ]
+    },
+    "energy_boost": {
+      "label": "Energy boost",
+      "description": "Fast, physical music to move to.",
+      "energy": "high",
+      "seeds": [
+        "Daft Punk Alive",
+        "The Prodigy Firestarter",
+        "Justice Genesis",
+        "Chemical Brothers Galvanize",
+        "Chase & Status Blind Faith"
+      ]
+    },
+    "wind_down": {
+      "label": "Wind down",
+      "description": "Slow, quiet, low-stimulation music for late hours.",
+      "energy": "low",
+      "seeds": [
+        "Max Richter On the Nature of Daylight",
+        "Nils Frahm All Melody",
+        "Aphex Twin Avril 14th",
+        "A Winged Victory for the Sullen",
+        "Hiroshi Yoshimura Water Copy"
+      ]
+    },
+    "romantic": {
+      "label": "Romantic",
+      "description": "Warm, slow, intimate music.",
+      "energy": "low-medium",
+      "seeds": [
+        "L'Impératrice Vanille Fraise",
+        "Daft Punk Something About Us",
+        "Sade By Your Side",
+        "Chet Baker I Fall in Love Too Easily",
+        "Air La Femme d'Argent"
+      ]
+    },
+    "nostalgia": {
+      "label": "Nostalgia",
+      "description": "80s/90s/2000s favourites and the music that made the operator.",
+      "energy": "medium",
+      "seeds": [
+        "80s synth pop hits",
+        "90s trip hop",
+        "Daft Punk Discovery",
+        "Gorillaz Clint Eastwood",
+        "Massive Attack Teardrop"
+      ]
+    },
+    "festive": {
+      "label": "Festive",
+      "description": "Christmas/holiday music for the season.",
+      "energy": "medium",
+      "seeds": [
+        "Michael Bublé Christmas",
+        "Mariah Carey All I Want for Christmas Is You",
+        "Wham Last Christmas",
+        "Vince Guaraldi Trio A Charlie Brown Christmas",
+        "Bing Crosby White Christmas"
+      ]
+    },
+    "discovery": {
+      "label": "Discovery",
+      "description": "A gentle mix of new-to-you music from the operator's own taste graph.",
+      "energy": "medium",
+      "seeds": [
+        "new music mix",
+        "Daft Punk radio",
+        "Khruangbin radio",
+        "L'Impératrice radio",
+        "Bonobo radio"
+      ]
+    }
+  },
+  "occasion_bias": {
+    "late_night": "wind_down",
+    "night": "wind_down",
+    "morning": "cheer_up",
+    "afternoon": "focus_deep",
+    "evening": "discovery",
+    "weekend": "discovery",
+    "holiday_christmas": "festive",
+    "holiday_new_year": "cheer_up",
+    "holiday_halloween": "nostalgia",
+    "holiday_valentine": "romantic",
+    "season_winter": "comfort",
+    "season_summer": "energy_boost",
+    "season_autumn": "nostalgia",
+    "season_spring": "cheer_up"
+  },
+  "intent_priority": [
+    "cheer_up",
+    "comfort",
+    "focus_creative",
+    "focus_deep",
+    "festive",
+    "romantic",
+    "energy_boost",
+    "wind_down",
+    "nostalgia",
+    "discovery"
+  ]
+}

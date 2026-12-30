@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-alexa"
+version = "0.2.0"
+description = "Alexa custom skill server — host the official skill that runs NAVIG by voice, with request verification, interaction-model generation and a tunnel runbook."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "cli", "plugin", "alexa", "voice", "custom-skill", "smart-home", "iot"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+  "navig-sdk>=2.15.0",
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+  "cryptography>=42.0.0",
+]
+
+[project.optional-dependencies]
+# Alexa Media Player (unofficial): device inventory, announcements, routines.
+# Lazy-imported; the Custom Skill half works without it.
+alexa = ["alexapy>=1.33"]
+
+[project.scripts]
+navig-alexa = "navig_alexa.cli:main"
+
+[project.entry-points."navig.commands"]
+alexa = "navig_alexa.commands.alexa:app"
+
+[project.entry-points."navig.plugins"]
+alexa = "navig_alexa.plugin"
+
+[tool.setuptools.packages.find]
+include = ["navig_alexa*"]
+
+[tool.navig]
+# Runs on its own (`navig-alexa`, no navig needed) AND as `navig alexa` inside navig.
+# It talks to the rest of NAVIG through the `navig` CLI, never by importing navig.
+mode = "standalone"
+
+[project.urls]
+Homepage = "https://navig.run"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

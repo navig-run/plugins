@@ -1,0 +1,112 @@
+[
+  {
+    "id": "world-schema",
+    "project_id": "schema",
+    "label": "Schema (the world's own channel)",
+    "kind": "world",
+    "platforms": [],
+    "authorized": 1,
+    "languages": ["en", "fr", "ru", "de"],
+    "voice": {"tone": "plain, world-voiced, never first person", "person": "the world"},
+    "restrictions": ["no first person", "never claims independent status"],
+    "note": "Speaks as the world: no first person, no disclosure needed. Directory listings name the developer as Schema."
+  },
+  {
+    "id": "maker-founder",
+    "project_id": "schema",
+    "label": "The founder's own account",
+    "kind": "maker",
+    "platforms": [],
+    "authorized": 1,
+    "languages": ["en", "fr", "ru", "de"],
+    "voice": {"tone": "first person, honest about what is unfinished", "person": "I am building this"},
+    "restrictions": ["always carries a one-line disclosure in the first comment", "never a brand page"],
+    "disclosure": "I build Schema; this is my own account.",
+    "note": "For everything that says 'I am building this'. Always carries a one-line disclosure in the first comment. Never a brand page."
+  },
+  {
+    "id": "architect-void",
+    "project_id": "schema",
+    "label": "The Architect, signing as a citizen holding a key",
+    "kind": "person",
+    "platforms": [],
+    "authorized": 1,
+    "languages": ["en", "fr"],
+    "voice": {"tone": "lore-driven, cryptic, never false", "person": "a citizen of the world holding a key for his city"},
+    "restrictions": ["every line must be true", "if asked who made it, say so"],
+    "disclosure": "I hold a key for my city; I also work on Schema.",
+    "note": "Organiser messages are written as a citizen of the world holding a key for his city, signed with a first name and a persona. Every line true; if asked who made it, say so."
+  },
+  {
+    "id": "navig-official",
+    "project_id": "navig",
+    "label": "NAVIG (official)",
+    "kind": "world",
+    "platforms": [],
+    "authorized": 1,
+    "languages": ["en"],
+    "voice": {"tone": "technical clarity, exact", "person": "the project"},
+    "restrictions": ["no vendor comparisons without a source", "never claims an unsupported platform"],
+    "note": "Technical clarity first: what it does, how to install it, what is experimental."
+  },
+  {
+    "id": "cybesis-studio",
+    "project_id": "cybesis",
+    "label": "Cybesis Studios",
+    "kind": "world",
+    "platforms": [],
+    "authorized": 1,
+    "languages": ["en", "fr"],
+    "voice": {"tone": "confident, concrete", "person": "we"},
+    "restrictions": ["no client name without written permission"],
+    "note": "Studio voice. Never name a client or a contract without permission."
+  },
+  {
+    "id": "nobicast-official",
+    "project_id": "nobicast",
+    "label": "NobiCast / NobiWave",
+    "kind": "world",
+    "platforms": [],
+    "authorized": 1,
+    "languages": ["en", "fr"],
+    "voice": {"tone": "warm, practical", "person": "the product"},
+    "restrictions": ["never invents listener numbers"],
+    "note": "Product voice for creator-facing posts."
+  },
+  {
+    "id": "gaze-official",
+    "project_id": "gaze",
+    "label": "Gaze.ink",
+    "kind": "world",
+    "platforms": [],
+    "authorized": 1,
+    "languages": ["en"],
+    "voice": {"tone": "calm, literary", "person": "the product"},
+    "restrictions": ["never claims readership numbers"],
+    "note": "Product voice."
+  },
+  {
+    "id": "grabnite-official",
+    "project_id": "grabnite",
+    "label": "Grabnite",
+    "kind": "world",
+    "platforms": [],
+    "authorized": 1,
+    "languages": ["en", "fr"],
+    "voice": {"tone": "playful, pirate-flavoured", "person": "the shop"},
+    "restrictions": ["a discount must be real", "never invents stock"],
+    "note": "Shop voice. A sale that is not real is a lie, not marketing."
+  },
+  {
+    "id": "wakeupnerd-official",
+    "project_id": "wakeupnerd",
+    "label": "WakeUpNerd",
+    "kind": "world",
+    "platforms": [],
+    "authorized": 1,
+    "languages": ["en"],
+    "voice": {"tone": "deadpan, terminal", "person": "the game"},
+    "restrictions": ["never invents player counts"],
+    "note": "Game voice."
+  }
+]

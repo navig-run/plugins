@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-telegram"
+version = "0.1.8"
+description = "Telegram surface for navig — bot management, sessions, status and the MTProto user-account verbs, as its own plugin."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "telegram", "bot", "mtproto", "messaging", "plugin"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications :: Chat",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# extension: the bot, the transport (`navig.telegram.api`) and the channel wiring stay in
+# core, where checkins/habit/gateway/notify send through them. This package is the CLI over
+# them, so it declares navig rather than running on its own.
+#
+# Floor = first published core that ships what this imports. `navig.telegram.api` was
+# created by 30e916bb3d (2026-10-18 02:54 UTC, "move the transport into navig.telegram.api"),
+# so 3.25.0 (2026-09-04) and 3.26.0 (2026-10-14) both predate it — check_plugin_core_floor
+# read those wheels and reported the module absent, along with `.briefing_cards`,
+# `.chat_tidy` and `.status`. 3.27.2 was uploaded 2026-10-18 09:46 UTC, after the move;
+# the guard verifies that against the actual wheel rather than trusting the timestamp.
+dependencies = ["navig>=3.34.0", "typer>=0.14.0", "rich>=13.7.0", "requests>=2.28"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+
+# Discovered by navig.core.plugins.load_entry_point_plugins() at gateway boot; register()
+# adds the free "telegram" module so the Store / deck / os surfaces can show it.
+[project.entry-points."navig.plugins"]
+telegram = "navig_telegram.plugin"
+
+# Which Telegram identities this install can act as right now (bot channel + user client),
+# for coding agents via `navig capabilities` and the MCP navig_capabilities tool.
+# Presence only — never a token, an api_hash or a session string.
+[project.entry-points."navig.capabilities"]
+telegram = "navig_telegram.capabilities:probe"
+
+[tool.setuptools.packages.find]
+include = ["navig_telegram*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.navig]
+# A `navig telegram` add-on: it declares navig and does not run on its own.
+mode = "extension"

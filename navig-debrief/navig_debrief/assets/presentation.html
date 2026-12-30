@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>{{CSS}}</style>
+</head>
+<body class="deck-body" data-mode="{{MODE}}" data-profile="{{PROFILE}}">
+{{PLAN_BAND}}
+<main class="deck" id="deck" aria-label="Presentation: {{TITLE}}">
+{{SLIDES}}
+</main>
+
+<div class="hud" id="hud">
+  <div class="hud-brand"><span class="brand-mark"></span><span class="hud-title">{{TITLE}}</span></div>
+  <div class="hud-mid">
+    <button class="hud-btn" id="btn-prev" aria-label="Previous slide">&#8592;</button>
+    <div class="hud-progress" role="progressbar" aria-label="Slide progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-wrap"><span class="hud-bar" id="progress"></span></div>
+    <button class="hud-btn" id="btn-next" aria-label="Next slide">&#8594;</button>
+  </div>
+  <div class="hud-right">
+    <span class="hud-counter" id="counter" aria-live="polite">1&#8202;/&#8202;{{TOTAL}}</span>
+    <button class="hud-btn" id="btn-notes" aria-label="Presenter notes" aria-pressed="false" title="Notes (N)">&#9783;</button>
+    <button class="hud-btn" id="btn-overview" aria-label="Slide overview" aria-pressed="false" title="Overview (O)">&#9638;</button>
+    <button class="hud-btn" id="btn-full" aria-label="Toggle fullscreen" title="Fullscreen (F)">&#x26F6;</button>
+  </div>
+</div>
+
+<nav class="dots" id="dots" aria-label="Slides"></nav>
+
+<aside class="notes-panel" id="notes" hidden aria-label="Presenter notes">
+  <span class="notes-label">Notes</span>
+  <p id="notes-body"></p>
+</aside>
+
+<div class="overview" id="overview" hidden aria-label="Slide overview">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<footer class="deck-foot" id="deck-foot">
+  <span class="dim">{{FOOT_META}}</span>
+</footer>
+
+{{DIAGRAM_LIBS}}
+<script id="debrief-data" type="application/json">{{DATA}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

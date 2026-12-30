@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://navig.run/plugins/navig-youtube-music/export.schema.json",
+  "title": "navig music export document and archive manifest",
+  "type": "object",
+  "required": ["schema_version", "app", "plugin_version", "app_version", "generated_at",
+               "provenance", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "app": {"type": "string", "enum": ["youtube-music"]},
+    "plugin_version": {"type": "string"},
+    "app_version": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "provenance": {
+      "type": "object",
+      "required": ["transports", "note"],
+      "properties": {
+        "transports": {"type": "array", "items": {"type": "string"}},
+        "note": {"type": "string"}
+      }
+    },
+    "sections": {"type": "object"},
+    "$comment": "ZIP archives add manifest.json: {format, version, created_at, app, files:[{path, bytes, sha256}]}"
+  }
+}

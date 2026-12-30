@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-proc"
+version = "0.2.0"
+description = "NAVIG Proc — the operator's machine monitor: processes, ports, startup, snapshots and live file/registry/network/process events. Clean-room, local-only. Installs without navig; also wired into `navig proc`."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "proc", "process", "ports", "startup", "autoruns", "etw", "monitor", "sysinternals"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Developers",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Systems Administration",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# Clean-room: psutil is BSD, pywin32 is PSF; no Sysinternals code or binary.
+dependencies = [
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+  "psutil>=5.9.0",
+  "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+etw = ["pywintrace>=0.1.0; sys_platform == 'win32'"]
+
+[project.scripts]
+navig-proc = "navig_proc.cli:main"
+
+[project.entry-points."navig.plugins"]
+proc = "navig_proc.plugin"
+
+[project.entry-points."navig.commands"]
+proc = "navig_proc.commands.proc:proc_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_proc*"]
+
+[tool.setuptools.package-data]
+navig_proc = ["skills/**/*.md"]
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.navig]
+mode = "standalone"

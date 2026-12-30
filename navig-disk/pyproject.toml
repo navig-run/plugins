@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-disk"
+version = "0.2.0"
+description = "NAVIG Disk — plain-language drive health for Windows: disks, volumes, free space and SMART (temperature, wear, power-on hours, errors) with a verdict. Clean-room; shells out to smartctl when present. Installs without navig; also wired into `navig disk`."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "disk", "smart", "health", "storage", "nvme", "ssd", "hdd", "diagnostics"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Developers",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Systems Administration",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+# Clean-room: psutil is BSD; smartctl is an OPTIONAL external GPL binary (shell out,
+# never link or bundle). Windows inventory uses the OS's own PowerShell CIM objects.
+dependencies = [
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+  "psutil>=5.9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+
+[project.scripts]
+navig-disk = "navig_disk.cli:main"
+
+[project.entry-points."navig.plugins"]
+disk = "navig_disk.plugin"
+
+[project.entry-points."navig.commands"]
+disk = "navig_disk.commands.disk:disk_app"
+
+[tool.setuptools.packages.find]
+include = ["navig_disk*"]
+
+[tool.setuptools.package-data]
+navig_disk = ["skills/**/*.md"]
+
+[project.urls]
+Homepage = "https://navig.run"
+Documentation = "https://navig.run/docs"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.navig]
+mode = "standalone"

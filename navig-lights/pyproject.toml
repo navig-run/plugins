@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navig-lights"
+version = "0.2.0"
+description = "Control your lamps: Govee over the LAN API or developer cloud, and anything Home Assistant knows — the clean bridge to Alexa and Matter."
+readme = "README.md"
+authors = [{ name = "NAVIG Development Team", email = "opensource@navig.run" }]
+keywords = ["navig", "cli", "plugin", "lights", "govee", "home-assistant", "alexa", "smart-home"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+  "navig-sdk>=2.15.0",
+  "typer>=0.14.0",
+  "rich>=13.7.0",
+]
+
+[project.scripts]
+navig-lights = "navig_lights.cli:main"
+
+[project.entry-points."navig.commands"]
+lights = "navig_lights.commands.lights:app"
+
+[project.entry-points."navig.plugins"]
+lights = "navig_lights.plugin"
+
+[tool.setuptools.packages.find]
+include = ["navig_lights*"]
+
+[tool.navig]
+mode = "standalone"
+
+[project.urls]
+Homepage = "https://navig.run"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

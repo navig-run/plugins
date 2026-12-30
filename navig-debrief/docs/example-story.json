@@ -1,0 +1,61 @@
+{
+  "title": "Windows, cleaned up — the page, the plan, the fix",
+  "subtitle": "one report · one fix script · four cleanup scripts",
+  "narrative": [
+    "You wanted to know what is running on your PC and what can safely go. So we looked at everything Windows starts on its own — background services (programs that run without a window), apps that launch at login, and scheduled tasks — and checked each one against the real machine before writing anything down.",
+    "The result is not a list of tips. Everything we found went into one page: one row per item, a risk label (safe, low, medium), and a checkbox. Tick what you agree with and the page builds a PowerShell script that does exactly those things. The plan and the action can't drift apart, because they come from the same decisions.",
+    "Then we went one step further and cleaned up the bigger things: the page file (the disk space Windows uses when RAM fills up), leftover devices from old hardware, Defender exclusions for your dev folders, and the Windows update cache. Each one became its own small script, checked before it was handed over."
+  ],
+  "rating": {
+    "score": 9,
+    "status": "shipped",
+    "headline": "A clear plan you can actually run — not advice you have to interpret",
+    "good": [
+      "The page and the script are built from the same decisions, so they can't disagree.",
+      "Every fix was checked against the real machine before it was written down.",
+      "Risk labels make 73 choices reviewable in minutes instead of hours."
+    ],
+    "bad": [
+      "Some scheduled tasks could not be deleted (Windows blocked it), so they are disabled instead.",
+      "The first version of the page had layout bugs that only showed up in a screenshot."
+    ],
+    "verdict": "The plan is specific to this machine, the risky changes are grouped into scripts you run deliberately, and the decisions stay reviewable. What is left is human: read the boxes, tick what you agree with, run the script."
+  },
+  "next": [
+    {
+      "title": "Run the fix script",
+      "detail": "Open PowerShell as administrator and run apply-recommended.ps1. It only does what the page says.",
+      "priority": "now"
+    },
+    {
+      "title": "Run the cleanup scripts",
+      "detail": "Page file first, then Defender exclusions, leftover devices and the update cache.",
+      "priority": "next"
+    },
+    {
+      "title": "Reboot and look again",
+      "detail": "Services settle after a restart. Re-run the audit and compare the counts.",
+      "priority": "later"
+    }
+  ],
+  "sections": [
+    {
+      "id": "product",
+      "kind": "mermaid",
+      "title": "What you got",
+      "caption": "One product, four parts. Everything else on this page is a detail of one of them.",
+      "diagram": "flowchart TB\n  product[\"Windows Audit<br/>one page · one script\"]:::p\n  product --> report[\"Report<br/>tick a fix\"]\n  product --> fix[\"Fix script<br/>from your ticks\"]\n  product --> clean[\"Cleanup<br/>4 small scripts\"]\n  product --> risk[\"Risk labels<br/>safe · low · medium\"]\n  report --> services[\"Services\"]\n  report --> startup[\"Startup apps\"]\n  report --> tasks[\"Scheduled tasks\"]\n  classDef p fill:#3a2410,stroke:#e8933a,color:#f3e2cf,stroke-width:1.5px",
+      "after": "narrative"
+    },
+    {
+      "id": "ui",
+      "kind": "embed",
+      "title": "What it looks like",
+      "caption": "The real page, embedded — not a mockup. Put product.html next to this story.",
+      "src": "product.html",
+      "label": "product.html",
+      "height": 640,
+      "after": "product"
+    }
+  ]
+}
